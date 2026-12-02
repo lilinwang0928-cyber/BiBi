@@ -1,5 +1,6 @@
 /* 國中英文轉運站　離線快取 */
-const CACHE = "station-v2026.10.03";
+const CACHE = "station-v2026.12.02b";
+const AUDIO = "station-audio-v3";   /* Kokoro 音檔：檔名即內容雜湊，永不過期，改版也不清除 */
 const PRECACHE = [
   "./",
   "./appendix.html",
@@ -47,7 +48,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -58,6 +59,17 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  /* 語音檔：快取優先，聽過一次就能離線再聽 */
+  if (url.pathname.includes("/audio/") && url.pathname.endsWith(".mp3")) {
+    e.respondWith(
+      caches.open(AUDIO).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.status === 200) c.put(req, res.clone());
+        return res;
+      })))
+    );
+    return;
+  }
 
   e.respondWith(
     caches.match(req).then(hit => {

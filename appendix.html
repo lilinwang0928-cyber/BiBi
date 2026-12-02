@@ -4033,6 +4033,59 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   .opt{border-width:1.5px}
 }
 /* ===OPT3-END=== */
+/* ===OPT4-START=== */
+/* ═══ 優化層 IV　版面整理 ═══ */
+/* 被當成按鈕用的連結：不再出現預設藍色底線 */
+a.btn,a.stop{text-decoration:none}
+a.btn:not(.solid){color:var(--ink)}
+a.stop{color:inherit}
+/* 路線總複習頁：頁首與內文對齊，不再貼著視窗邊緣 */
+header.top:not(:has(> .wrap)){padding:10px max(16px,calc((100% - 928px) / 2)) 0}
+header.top:not(:has(> .wrap)) > nav{padding-bottom:10px}
+header.top .back{color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;background:var(--card)}
+/* 手機不再出現左右捲動 */
+main.wrap,.view{min-width:0}
+header.top nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs > .pill{flex:0 0 auto}
+.track{max-width:100%}
+/* 語音選單：收成一行 */
+.vsel{gap:6px}
+.vsel select{padding:4px 24px 4px 10px;font-size:12px;max-width:170px;background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%}
+.vsel-zh{display:none}
+@media(max-width:520px){
+  .headrow .vsel select{max-width:118px}
+}
+/* 站長廣播看板：字級與留白收斂，少占三分之一畫面 */
+.pa-zh{font-size:15px;line-height:1.75;margin-top:8px;margin-bottom:4px}
+.pa-en{font-size:12px;line-height:1.6}
+/* 英文先收成兩行，點「英文全文」或播放英文時展開 */
+.pa:not(.en-open) .pa-en{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:3.2em;padding-bottom:0;margin-bottom:0}
+.pa-more{display:block;margin:2px 0 10px auto;background:none;border:0;color:#8FD2FF;font:inherit;font-size:11.5px;letter-spacing:.06em;cursor:pointer;padding:4px 14px}
+.pa.en-open .pa-more{opacity:.7}
+@media(max-width:520px){.pa-zh{font-size:14.5px}.pa-en{font-size:11.5px}}
+/* 沿途風景：本篇沒有出現的軌道收成小標籤 */
+.rails{display:flex;flex-wrap:wrap;gap:8px}
+.rails > .rail{flex:1 1 100%;min-width:0}
+.rails > .rail:has(> .rail-empty){flex:0 1 auto;padding:5px 12px;min-height:0;opacity:.62}
+.rails > .rail:has(> .rail-empty) .rail-label{display:inline-flex;gap:6px;align-items:baseline;font-size:11px;letter-spacing:.04em;border:0;padding:0;margin:0;min-width:0}
+
+.rails > .rail:has(> .rail-empty) .rail-empty{font-size:11px;margin-left:6px}
+/* 嗶嗶站長浮動鈕：手機上往右收，少擋內文 */
+@media(max-width:600px){#bibi{right:-12px;opacity:.96}}
+/* 首頁底部分頁列：寬螢幕不再散到兩端 */
+@media(min-width:900px){.tabbar{padding-inline:max(12px,calc((100% - 720px) / 2))}}
+@media(min-width:900px){.pa:not(.en-open) .pa-en{display:block;-webkit-line-clamp:unset;max-height:none}.pa-more{display:none}}
+/* 失物招領處的嗶嗶站長：臉改用 CSS 畫，各裝置比例一致（原本用 ◕‿◕ 字元，iPhone 會撐破螢幕） */
+.k-screen{width:40px;height:26px;left:9px;top:22px;overflow:hidden}
+.k-screen > i{position:absolute;display:block}
+.k-eye{top:8px;width:5px;height:5px;border-radius:50%;background:#8FD2FF;box-shadow:0 0 5px rgba(120,200,255,.85)}
+.k-eye.l{left:9px}.k-eye.r{right:9px}
+.k-mouth{left:50%;top:17px;width:8px;height:3px;margin-left:-4px;border:1.5px solid #8FD2FF;border-top:0;border-radius:0 0 5px 5px;box-shadow:0 2px 4px -1px rgba(120,200,255,.6)}
+.k-lens{top:5px;width:13px;height:9px;border:1.5px solid #D9B25E;border-top-width:0;border-radius:0 0 7px 7px}
+.k-lens.l{left:5px}.k-lens.r{right:5px}
+.k-bridge{left:50%;top:5px;width:4px;height:1.5px;margin-left:-2px;background:#D9B25E}
+/* ===OPT4-END=== */
 </style>
 </head>
 <body>
@@ -4324,11 +4377,464 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   </button>
 </div>
 
-<p class="footline">溯源，塑局<span class="build-ver">v2026.10.03　App</span></p>
+<p class="footline">溯源，塑局<span class="build-ver">v2026.12.02b　App</span></p>
 </main>
 
 <div class="toast" id="toast"></div>
 
+<!-- KOKORO-START -->
+<script>
+/* ═══ 語音層 ═══
+   全站的朗讀都經過這一層：
+   ・中文：一律用這台裝置上最接近真人的臺灣口音語音（zh-TW）
+   ・英文：由頁首「🔊 英文」下拉選單決定——
+       美式英文／英式英文：挑這台裝置上最接近真人的瀏覽器語音
+       AI 錄音：播放事先用 Kokoro 錄好的音檔（缺句時自動改回美式瀏覽器語音）
+   原本各引擎的 onstart／onend 佇列、暫停、取消、語速都照常運作。 */
+(function(){
+  var S=window.speechSynthesis;
+  if(!S||window.__kkOn)return; window.__kkOn=1;
+  /* 句子切分＋雜湊：離線產生音檔與網頁執行期共用同一套規則 */
+function kkNorm(t){return String(t||"").replace(/<[^>]+>/g,"").replace(/\*\*/g,"").replace(/[\s ]+/g," ").trim();}
+function kkSplit(t,lang){
+  t=kkNorm(t); if(!t)return [];
+  let parts;
+  if(/^zh/i.test(lang)){
+    parts=t.split(/(?<=[。！？!?；…])\s*/);
+  }else{
+    parts=t.split(/(?<!\b(?:Mr|Mrs|Ms|Dr|St|a\.m|p\.m|e\.g|i\.e|vs))(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z0-9])/);
+  }
+  return parts.map(s=>s.trim()).filter(s=>s&&/[\p{L}\p{N}]/u.test(s));
+}
+function kkHash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ("0000000"+h.toString(16)).slice(-8);}
+function kkKey(chunk,lang){return (/^zh/i.test(lang)?"z":"e")+kkHash(chunk);}
+  var PACK="audio/appendix.mp3", IDX={"_lead":[0,1800],"e00968974":[1800,7320],"e0135209e":[9120,8520],"e01bbb982":[17640,5760],"e02d2b8aa":[23400,3240],"e02e1451d":[26640,9360],"e035557db":[36000,9240],"e0507ee9e":[45240,3720],"e057c7e33":[48960,16920],"e05a8e2ed":[65880,17400],"e05ef10d1":[83280,6000],"e071e312f":[89280,3360],"e0799f8ef":[92640,7320],"e07e1eb8f":[99960,3600],"e087104d2":[103560,7800],"e09337bde":[111360,6480],"e09a64603":[117840,6840],"e0a425b83":[124680,3960],"e0a7f32f2":[128640,3000],"e0b20bcc7":[131640,8400],"e0bc34288":[140040,5400],"e0d267487":[145440,6000],"e0d2bc125":[151440,7200],"e0d63fe79":[158640,7080],"e0d828afc":[165720,8160],"e0e28c5a0":[173880,13680],"e0f7f7937":[187560,15600],"e11abb61b":[203160,3600],"e12d2d1da":[206760,3120],"e13c92661":[209880,7440],"e14c07478":[217320,7200],"e15743f91":[224520,3600],"e17d00b9f":[228120,6960],"e1a2e7103":[235080,4080],"e1a84ddd9":[239160,6960],"e1b0fef0b":[246120,9000],"e1b1017f9":[255120,6480],"e1bc1d60b":[261600,6720],"e1c280701":[268320,9000],"e1c51f5ca":[277320,3600],"e1c618417":[280920,3240],"e1d1a14a2":[284160,3240],"e1f7a3f6f":[287400,3480],"e201be010":[290880,9960],"e231ad6be":[300840,4560],"e24455af0":[305400,19440],"e256889fd":[324840,5880],"e26349516":[330720,6000],"e26b937e8":[336720,7080],"e27f29135":[343800,7200],"e28535429":[351000,3600],"e29d2a17d":[354600,3840],"e2a66202f":[358440,3960],"e2afe7a8c":[362400,6960],"e2b60c443":[369360,5880],"e2d13585a":[375240,3960],"e2d693c9b":[379200,6600],"e2f0fc364":[385800,10440],"e2fefad7a":[396240,6720],"e30822a08":[402960,3720],"e30af2731":[406680,6840],"e30c707a2":[413520,4080],"e313a81bc":[417600,6600],"e318c1158":[424200,6120],"e31fc438f":[430320,5400],"e3219abcc":[435720,7080],"e348aa484":[442800,7800],"e37babd60":[450600,3600],"e393a5a27":[454200,21360],"e395310f7":[475560,6120],"e398ca88e":[481680,3720],"e3bffd703":[485400,18000],"e3c4455ce":[503400,3840],"e3dc06e21":[507240,7800],"e3e3f0f92":[515040,11400],"e3ffdd105":[526440,18720],"e40130561":[545160,3000],"e401c1e4c":[548160,8400],"e40368917":[556560,6840],"e403f443e":[563400,19800],"e4069d155":[583200,6120],"e410dfeef":[589320,6720],"e428bc721":[596040,6240],"e430a70ea":[602280,6840],"e44eab1f8":[609120,7200],"e460f02bc":[616320,5760],"e46577716":[622080,10680],"e465ad034":[632760,3480],"e4682fda8":[636240,3960],"e4a184164":[640200,3480],"e4ab0c7f7":[643680,3840],"e4aff1df6":[647520,3600],"e4be866f1":[651120,4680],"e4c2eb85a":[655800,4560],"e4e3126ce":[660360,8160],"e4e3bf63b":[668520,6720],"e4f344eab":[675240,19440],"e504a3b3d":[694680,7800],"e50baa4fb":[702480,8880],"e51ed6965":[711360,3960],"e539a661b":[715320,6720],"e55645768":[722040,4080],"e568867b4":[726120,9960],"e57515f06":[736080,11400],"e5835ec74":[747480,6120],"e5957ec5b":[753600,4080],"e5e227625":[757680,3240],"e5e9e5b80":[760920,3480],"e5f3330af":[764400,6480],"e6022ee3e":[770880,5880],"e602a558f":[776760,14640],"e61182a83":[791400,6480],"e612b8994":[797880,8400],"e61d4b26a":[806280,3360],"e623e18aa":[809640,6360],"e62bdfdb8":[816000,3480],"e6306d183":[819480,11760],"e634167be":[831240,6960],"e64424db3":[838200,6600],"e64ff7b9f":[844800,3720],"e659adb9d":[848520,7440],"e6600d2c1":[855960,8040],"e667b7c43":[864000,14400],"e67080e2b":[878400,7800],"e67bb8537":[886200,10560],"e68b7fb34":[896760,7080],"e68cb23fa":[903840,5880],"e6b63cdf9":[909720,5040],"e6c6e2525":[914760,3240],"e6d00dc29":[918000,5520],"e6d550c1f":[923520,5160],"e6dd72a4b":[928680,7680],"e6df5684f":[936360,6720],"e6f2f3195":[943080,6960],"e6f736289":[950040,3840],"e6fb5d060":[953880,3600],"e6fe9c7a8":[957480,6480],"e708df25b":[963960,7200],"e70a1d439":[971160,3720],"e70b3c07e":[974880,16680],"e713e121e":[991560,6720],"e71665b58":[998280,6960],"e71da140d":[1005240,3600],"e720c7b17":[1008840,7200],"e74f01e6a":[1016040,5160],"e75ad6da6":[1021200,7320],"e76fae6a0":[1028520,9120],"e771295ca":[1037640,5280],"e77356b91":[1042920,8160],"e78cc7bab":[1051080,5880],"e78d6d9ff":[1056960,9840],"e79733d71":[1066800,6720],"e79af2f41":[1073520,6960],"e7a85edb9":[1080480,3720],"e7b73b400":[1084200,6000],"e7cc7ca5b":[1090200,3360],"e7e61e7f7":[1093560,9480],"e7e72b790":[1103040,3360],"e81e2d047":[1106400,6000],"e82507d14":[1112400,4080],"e8252eea8":[1116480,7800],"e827360ea":[1124280,6840],"e828eb3b4":[1131120,5400],"e82c9adca":[1136520,5520],"e83cedb19":[1142040,3720],"e83de50c9":[1145760,7080],"e845ef1c2":[1152840,5280],"e85144550":[1158120,6240],"e85da6db2":[1164360,10680],"e860f53f1":[1175040,5640],"e873f2852":[1180680,6000],"e88074850":[1186680,6960],"e883cbd65":[1193640,5880],"e89eabb08":[1199520,3720],"e8df0fca0":[1203240,5520],"e8e48a8da":[1208760,6360],"e8ef879d6":[1215120,11520],"e8f169a5c":[1226640,4560],"e8f5d2ec6":[1231200,11280],"e8fbb364f":[1242480,9360],"e9002400e":[1251840,6720],"e923d2736":[1258560,13320],"e92876914":[1271880,7800],"e9348a42c":[1279680,5280],"e946c4bec":[1284960,6240],"e9582e9bf":[1291200,6840],"e958c81e0":[1298040,6240],"e9602881d":[1304280,6840],"e966f6bdb":[1311120,5160],"e98ddf891":[1316280,8520],"e9b0d7d25":[1324800,5040],"e9bb34b4f":[1329840,6240],"e9bdb15f9":[1336080,10200],"e9c0cdc8e":[1346280,4200],"e9c3ec714":[1350480,6360],"e9c669e5e":[1356840,7200],"e9c7f2674":[1364040,6000],"e9c834ffc":[1370040,6360],"e9c9977ce":[1376400,8280],"e9ceb4226":[1384680,7080],"e9eb1ccc3":[1391760,6720],"e9f8aa908":[1398480,6600],"ea03f673c":[1405080,10080],"ea1729e9a":[1415160,5520],"ea1cd1b79":[1420680,5880],"ea21ed225":[1426560,9960],"ea2780a89":[1436520,3960],"ea2b1e9f3":[1440480,3720],"ea32afaff":[1444200,8880],"ea5f238c8":[1453080,12840],"ea7d87dfe":[1465920,3000],"ea7f8e06f":[1468920,5760],"ea84c097e":[1474680,11160],"eaa3ebb01":[1485840,6840],"eaab8f631":[1492680,5400],"eac89ff19":[1498080,3600],"eacdc67e9":[1501680,12600],"ead54b09a":[1514280,6120],"eae576e82":[1520400,4800],"eae6509b7":[1525200,6120],"eaf0067d4":[1531320,7080],"eaf1b70b5":[1538400,6960],"eb0a98a14":[1545360,5400],"eb39bd973":[1550760,3720],"eb3ca866c":[1554480,5040],"eb46b00c6":[1559520,6720],"eb4c33f2c":[1566240,10920],"eb60e5e1a":[1577160,8040],"eb61206c9":[1585200,3240],"eb6d8d0e2":[1588440,6840],"eb73418f4":[1595280,6000],"eb761fde6":[1601280,6120],"eb8d4b781":[1607400,5400],"eb91b3818":[1612800,4080],"eb982ff18":[1616880,7680],"eb999c3b8":[1624560,4800],"ebb0e5565":[1629360,8040],"ebb1c13c4":[1637400,8400],"ebb87b4d3":[1645800,3480],"ebc902964":[1649280,3480],"ebdf0855a":[1652760,3720],"ebe11be2a":[1656480,7800],"ebe269f5c":[1664280,3600],"ebeb61044":[1667880,3600],"ebef15c38":[1671480,3840],"ec0ce2835":[1675320,8160],"ec169b415":[1683480,5160],"ec2480e3f":[1688640,4200],"ec2a6502c":[1692840,9360],"ec34b4bcb":[1702200,5400],"ec39bf2a3":[1707600,3600],"ec40143c1":[1711200,4080],"ec4f8cc55":[1715280,6840],"ec564af7b":[1722120,6600],"ec617f7a2":[1728720,3240],"ec6282e53":[1731960,6360],"ec718e810":[1738320,7920],"ec7a5e057":[1746240,13080],"ec821e5bb":[1759320,6360],"ec92668c8":[1765680,6240],"eca443084":[1771920,6960],"ecb1495da":[1778880,3360],"ecbe7a540":[1782240,3360],"ecc5f28e7":[1785600,7200],"ecedfa3c5":[1792800,3000],"ecf011854":[1795800,5520],"ecf7d3c42":[1801320,3840],"ecf848a70":[1805160,9960],"ed043e3f6":[1815120,8040],"ed1e025e2":[1823160,13080],"ed5173164":[1836240,7320],"ed66d8ec5":[1843560,7320],"ed68e335c":[1850880,7920],"ed746b81c":[1858800,10320],"ed8e5d8a7":[1869120,13800],"edad322f7":[1882920,3720],"edaee0c43":[1886640,8280],"edbd4c6ae":[1894920,6600],"edcc4f66e":[1901520,9120],"edfa0ad75":[1910640,7320],"ee018db90":[1917960,5880],"ee0452795":[1923840,7080],"ee0798461":[1930920,9720],"ee117c146":[1940640,5640],"ee234733b":[1946280,3720],"ee2af51f1":[1950000,6480],"ee2feb52e":[1956480,9240],"ee3c78902":[1965720,6240],"ee6b737b6":[1971960,6480],"ee6f7cb4a":[1978440,6960],"ee8614759":[1985400,3120],"ee8e6858f":[1988520,5640],"ee900bc1a":[1994160,3840],"ee90b99b6":[1998000,3480],"eeb27e6dc":[2001480,5400],"eebffd40e":[2006880,6600],"eec160d96":[2013480,6960],"eec9842b9":[2020440,3840],"eed2722f3":[2024280,3840],"eedbfb443":[2028120,5760],"eeddaf609":[2033880,13680],"eee543205":[2047560,15000],"eee7b9448":[2062560,3240],"eee7f0fb5":[2065800,6240],"eef0c618a":[2072040,6120],"ef00f9111":[2078160,18120],"ef13486b8":[2096280,7920],"ef1868ab3":[2104200,11640],"ef36233be":[2115840,12720],"ef47f9b92":[2128560,2880],"ef54da8ca":[2131440,7320],"ef5800b31":[2138760,19680],"ef58fd28d":[2158440,6600],"ef8beb2aa":[2165040,3360],"ef9819f36":[2168400,3240],"ef9c31d8b":[2171640,5880],"efa3527e2":[2177520,3840],"efa5f6740":[2181360,6600],"efd6f446e":[2187960,9720],"efebebe47":[2197680,4440],"eff999912":[2202120,3720],"effc4cb16":[2205840,6720],"effd92cb2":[2212560,7200]};   /* 本頁英文語音包：每段 [起始位元組, 長度] */
+  var KEYS={has:function(k){return Object.prototype.hasOwnProperty.call(IDX,k);}};
+  var packP=null;
+  function pack(){
+    if(!packP)packP=fetch(PACK).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+      .catch(function(e){packP=null;throw e;});
+    return packP;
+  }
+  var MKEY="station_en_voice", MODE="ai";
+  try{var m0=localStorage.getItem(MKEY);if(m0==="us"||m0==="uk"||m0==="ai")MODE=m0;}catch(e){}
+  try{
+    var q=new URLSearchParams(location.search).get("voice");
+    if(q==="us"||q==="uk"||q==="ai"){MODE=q;localStorage.setItem(MKEY,q);}
+    if(q==="system"){MODE="us";localStorage.setItem(MKEY,"us");}
+  }catch(e){}
+
+  /* ── 挑最接近真人的瀏覽器語音 ── */
+  var PREF={
+    tw:/HsiaoChen|HsiaoYu|YunJhe|Mei-?Jia|美佳|Hanhan|Yating|Zhiwei|國語.*臺灣|國語.*台灣|Taiwan/i,
+    us:/Aria|Jenny|Ava|Andrew|Emma|Brian|Michelle|Guy|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Google US English/i,
+    uk:/Sonia|Libby|Ryan|Maisie|Thomas|Serena|Daniel|Kate|Stephanie|Arthur|Martha|Google UK English/i
+  };
+  var LANG={tw:/^(zh[-_]tw|cmn[-_]hant[-_]tw|zh[-_]hant[-_]tw)/i,us:/^en[-_]us/i,uk:/^en[-_]gb/i};
+  var NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i;
+  function score(v,kind){
+    var n=v.name||"", s=0;
+    if(/Natural|Neural|Online/i.test(n))s+=120;
+    if(/Premium/i.test(n))s+=100; else if(/Enhanced|Siri/i.test(n))s+=80;
+    if(/Google/i.test(n))s+=55;
+    if(PREF[kind].test(n))s+=40;
+    if(NOVELTY.test(n))s-=300;
+    if(v.default)s+=3;
+    return s;
+  }
+  var best={};
+  function pick(kind){
+    var vs=[];try{vs=S.getVoices()||[];}catch(e){}
+    var cand=vs.filter(function(v){return LANG[kind].test(v.lang||"");});
+    if(!cand.length&&kind==="tw")cand=vs.filter(function(v){return /^zh/i.test(v.lang||"")&&PREF.tw.test(v.name||"");});
+    cand.sort(function(a,b){return score(b,kind)-score(a,kind);});
+    best[kind]=cand[0]||null;
+    return best[kind];
+  }
+  function voiceFor(kind){return best[kind]||pick(kind);}
+  function refresh(){best={};pick("tw");pick("us");pick("uk");label();}
+  try{S.addEventListener&&S.addEventListener("voiceschanged",refresh);}catch(e){}
+  setTimeout(refresh,300);setTimeout(refresh,1500);
+
+  var nat={speak:S.speak.bind(S),cancel:S.cancel.bind(S),pause:S.pause.bind(S),resume:S.resume.bind(S)};
+  var A=new Audio(); A.preload="auto"; A.setAttribute("playsinline","");
+  var Q=[], cur=null, paused=false, blobs={};
+
+  /* iOS／Chrome：第一次點擊時讓同一個 Audio 元素先播一次靜音，之後就能自由播放 */
+  var unlocked=false;
+  function unlock(){
+    if(unlocked)return; unlocked=true; if(MODE==="ai")pack().catch(function(){});
+    try{A.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAwAAYGBgYGBgYGBgYGBgYGBgYICAgICAgICAgICAgICAgICAoKCgoKCgoKCgoKCgoKCgoMDAwMDAwMDAwMDAwMDAwMDA4ODg4ODg4ODg4ODg4ODg4OD/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDwAAAAAAAAAMArPq/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+      var p=A.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+  ["pointerdown","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true});});
+
+  function langOf(u){return /^zh/i.test(u.lang||(u.voice&&u.voice.lang)||"")?"zh":"en";}
+  /* 中文句子裡單獨出現的字尾（ed、es、ly…）不是單字，改成逐字母唸：E D */
+  var SUFFIX=/(^|[^A-Za-z'’])(ed|es|ly|er|est|ies|ied|ves)(?![A-Za-z'’])/g;
+  function spellSuffix(t){return String(t).replace(SUFFIX,function(m,pre,w){return (pre==="-"?"":pre)+" "+w.toUpperCase().split("").join(" ")+" ";});}
+  function natSpeak(u,L){
+    var orig=String(u.text||""),spoken=orig;
+    try{
+      if(L==="zh")spoken=spellSuffix(spoken);
+      else spoken=spoken.replace(/_{2,}/g," blank ");   /* 填空線唸成 blank */
+      if(spoken!==orig)u.text=spoken;
+    }catch(e){}
+    var kind=L==="zh"?"tw":(MODE==="uk"?"uk":"us");
+    var v=voiceFor(kind);
+    try{u.lang=kind==="tw"?"zh-TW":(kind==="uk"?"en-GB":"en-US");if(v)u.voice=v;else u.voice=null;}catch(e){}
+    try{hookNative(u,L,orig);}catch(e){}
+    return nat.speak(u);
+  }
+  function getBlob(k){
+    if(!blobs[k])blobs[k]=pack().then(function(buf){var o=IDX[k];
+        return URL.createObjectURL(new Blob([buf.slice(o[0],o[0]+o[1])],{type:"audio/mpeg"}));})
+      .catch(function(e){delete blobs[k];throw e;});
+    return blobs[k];
+  }
+  function fire(u,name,ev){try{if(typeof u["on"+name]==="function")u["on"+name](ev||{utterance:u});}catch(e){}}
+
+  /* ═══ 跟讀亮高 ═══
+     朗讀時，畫面上對應的句子淡淡打底，正在唸的詞用螢光筆標出。
+     ・瀏覽器語音：依語音引擎回報的字詞位置（boundary 事件）；收不到時依語速推算
+     ・AI 錄音：每句各有音檔，句子位置精準；句內依播放進度與詞長推算
+     用 CSS Custom Highlight API 標示，不改動頁面結構；舊瀏覽器退回整段打底 */
+  var HLON=true; try{HLON=localStorage.getItem("station_hl")!=="0";}catch(e){}
+  var HAS_HL=!!(window.CSS&&CSS.highlights&&typeof window.Highlight==="function");
+  var lastClick=null;
+  document.addEventListener("pointerdown",function(e){lastClick=e.target;},{capture:true,passive:true});
+  document.addEventListener("click",function(e){lastClick=e.target;},{capture:true,passive:true});
+  var WRX=/[\p{L}\p{N}]/u;
+  function isW(c){return WRX.test(c);}
+  var SEG=null; try{SEG=new Intl.Segmenter(undefined,{granularity:"word"});}catch(e){}
+
+  /* 把一段文字壓成「只剩字母數字」的字串，並記住每個字元在原文的位置 */
+  function compact(t){var c="",pos=[];for(var i=0;i<t.length;i++){var ch=t[i];if(isW(ch)){c+=ch.toLowerCase();pos.push(i);}}return{c:c,pos:pos};}
+  /* 句子裡的每個詞 → 在壓縮字串中的 [起, 迄) */
+  function words(t){
+    var out=[],ci=0,cidx=[];for(var i=0;i<=t.length;i++){cidx.push(ci);if(i<t.length&&isW(t[i]))ci++;}
+    if(SEG){var it=SEG.segment(t);for(var s of it){if(s.isWordLike===false)continue;var a=cidx[s.index],b=cidx[s.index+s.segment.length];if(b>a)out.push([a,b]);}}
+    else{var re=/[\p{L}\p{N}'’]+/gu,m;while((m=re.exec(t))){var a2=cidx[m.index],b2=cidx[m.index+m[0].length];if(b2>a2)out.push([a2,b2]);}}
+    if(!out.length&&ci)out.push([0,ci]);
+    return out;
+  }
+  function visible(n){var el=n&&n.parentElement;if(!el)return false;try{return el.getClientRects().length>0;}catch(e){return true;}}
+  /* 把某個容器的可見文字壓縮並建立「壓縮位置 → 文字節點」對照 */
+  function domMap(root){
+    var c="",nodes=[],offs=[];
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentElement;if(!p)return 2;
+      if(/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SELECT|OPTION|TEXTAREA)$/.test(p.tagName))return 2;
+      if(p.closest&&p.closest(".vsel,[aria-hidden=true]"))return 2;
+      return 1;}});
+    var n;while((n=tw.nextNode())){var t=n.nodeValue;for(var i=0;i<t.length;i++){if(isW(t[i])){c+=t[i].toLowerCase();nodes.push(n);offs.push(i);}}}
+    return{c:c,nodes:nodes,offs:offs};
+  }
+  function findIn(m,needle,from){
+    var i=m.c.indexOf(needle,from||0);
+    while(i>=0){if(visible(m.nodes[i]))return i;i=m.c.indexOf(needle,i+1);}
+    return -1;
+  }
+  function prepare(text,L){
+    if(!HLON||!text)return null;
+    var chunks=kkSplit(text,L).map(function(t){var cp=compact(t);return{t:t,c:cp.c,w:words(t),m:null,base:-1};});
+    if(!chunks.length)return null;
+    /* 由近到遠找容器：剛剛點的按鈕往上找，最後才找整頁 */
+    var roots=[],el=lastClick&&lastClick.nodeType===1?lastClick:(lastClick&&lastClick.parentElement);
+    for(var k=0;el&&k<7;k++){roots.push(el);el=el.parentElement;}
+    var pa=document.querySelector("#pa:not([hidden]),.pa:not([hidden])");if(pa)roots.push(pa);
+    roots.push(document.body);
+    var maps=new Map(),from=new Map();
+    function mapOf(r){if(!maps.has(r))maps.set(r,domMap(r));return maps.get(r);}
+    var home=null;
+    chunks.forEach(function(ch){
+      if(ch.c.length<2)return;
+      var tryR=home?[home,document.body]:roots;
+      for(var j=0;j<tryR.length;j++){
+        var r=tryR[j];if(!r)continue;
+        var mm=mapOf(r),at=findIn(mm,ch.c,from.get(r)||0);
+        if(at<0&&from.get(r))at=findIn(mm,ch.c,0);
+        if(at>=0){try{var pe=mm.nodes[at].parentElement,pp=pe&&pe.closest&&pe.closest(".pa");if(pp&&pe.closest(".pa-en"))pp.classList.add("en-open");}catch(e){}
+          ch.m=mm;ch.base=at;from.set(r,at+ch.c.length);if(!home&&r!==document.body)home=r;break;}
+      }
+    });
+    if(!chunks.some(function(c){return c.base>=0;})){
+      /* 畫面上沒有這段文字（例如本站導覽的口語稿）→ 用跟讀字幕列顯示 */
+      var cap=caption(chunks);if(!cap)return null;
+      var cm=domMap(cap),pos=0;
+      chunks.forEach(function(ch){if(!ch.c)return;var at=cm.c.indexOf(ch.c,pos);if(at>=0){ch.m=cm;ch.base=at;pos=at+ch.c.length;}});
+      if(!chunks.some(function(c){return c.base>=0;}))return null;
+      capOwner=chunks;
+    }
+    /* 原文位置 → 壓縮位置（給 boundary 事件用） */
+    var uc=[],n=0;for(var i=0;i<=text.length;i++){uc.push(n);if(i<text.length&&isW(text[i]))n++;}
+    var cum=[],s=0;chunks.forEach(function(c){cum.push(s);s+=c.c.length;});
+    return{ch:chunks,uc:uc,cum:cum,total:s,L:L,last:""};
+  }
+  function rng(ch,a,b){
+    if(!ch||ch.base<0||b<=a)return null;
+    var m=ch.m,i0=ch.base+a,i1=ch.base+Math.min(b,ch.c.length)-1;
+    if(!m.nodes[i0]||!m.nodes[i1])return null;
+    try{var r=document.createRange();r.setStart(m.nodes[i0],m.offs[i0]);r.setEnd(m.nodes[i1],m.offs[i1]+1);return r;}catch(e){return null;}
+  }
+  var capEl=null,capOwner=null,capT=null;
+  function caption(chunks){
+    if(!document.body)return null;
+    if(!capEl){
+      capEl=document.createElement("div");capEl.className="kk-cap";capEl.setAttribute("role","status");
+      capEl.innerHTML='<button type="button" class="kk-cap-x" aria-label="關閉字幕">✕</button><div class="kk-cap-t"></div>';
+      capEl.querySelector(".kk-cap-x").addEventListener("click",function(){capEl.classList.remove("on");});
+      document.body.appendChild(capEl);
+    }
+    clearTimeout(capT);
+    var box=capEl.querySelector(".kk-cap-t");box.textContent="";
+    chunks.forEach(function(ch){var sp=document.createElement("span");sp.textContent=ch.t+" ";box.appendChild(sp);});
+    box.scrollTop=0;capEl.classList.add("on");
+    if(document.querySelector("#tabBar"))capEl.classList.add("above-tab");
+    return box;
+  }
+  function hideCaption(){if(!capEl)return;clearTimeout(capT);capT=setTimeout(function(){capEl.classList.remove("on");},900);}
+  var hiS=null,hiW=null,oldEl=null;
+  if(HAS_HL){hiS=new Highlight();hiW=new Highlight();try{CSS.highlights.set("kk-sent",hiS);CSS.highlights.set("kk-word",hiW);}catch(e){HAS_HL=false;}}
+  function clearHL(){
+    if(hiS){hiS.clear();hiW.clear();}
+    hideCaption();
+    if(oldEl){oldEl.classList.remove("kk-reading");oldEl=null;}
+  }
+  function show(h,k,a,b){
+    if(!h||!HLON)return;
+    var ch=h.ch[k];if(!ch||ch.base<0)return;
+    var key=k+":"+a+":"+b;if(h.last===key)return;h.last=key;
+    var rs=rng(ch,0,ch.c.length),rw=rng(ch,a,b);
+    if(HAS_HL){hiS.clear();hiW.clear();if(rs)hiS.add(rs);if(rw)hiW.add(rw);}
+    else{var el=rs&&rs.startContainer.parentElement;if(el!==oldEl){if(oldEl)oldEl.classList.remove("kk-reading");if(el)el.classList.add("kk-reading");oldEl=el;}}
+    /* 唸到畫面外就輕輕捲過去 */
+    if(rs&&h.lastK!==k){h.lastK=k;try{var box=rs.getBoundingClientRect(),vh=window.innerHeight||800;
+      var el2=rs.startContainer.parentElement, cb=el2&&el2.closest&&el2.closest(".kk-cap-t");
+      if(cb){cb.scrollTop=Math.max(0,el2.offsetTop-cb.offsetTop-8);}
+      else if(box.height&&(box.bottom<60||box.top>vh-60)){el2&&el2.scrollIntoView&&el2.scrollIntoView({block:"center",behavior:"smooth"});}}catch(e){}}
+  }
+  /* 在第 k 句中，依「進度比例」挑出正在唸的詞 */
+  function atFrac(h,k,f){
+    var ch=h&&h.ch[k];if(!ch)return;
+    var w=ch.w,tot=0,i;for(i=0;i<w.length;i++)tot+=w[i][1]-w[i][0]+1.2;
+    var x=Math.max(0,Math.min(.999,f))*tot,acc=0;
+    for(i=0;i<w.length;i++){acc+=w[i][1]-w[i][0]+1.2;if(acc>=x)break;}
+    var wd=w[Math.min(i,w.length-1)]||[0,0];show(h,k,wd[0],wd[1]);
+  }
+  /* 整段壓縮位置 → 第幾句、句內位置 */
+  function atPos(h,p){
+    if(!h)return;var k=0;while(k+1<h.cum.length&&h.cum[k+1]<=p)k++;
+    var loc=p-h.cum[k],w=h.ch[k].w,wd=null;
+    for(var i=0;i<w.length;i++){if(w[i][0]<=loc&&loc<w[i][1]){wd=w[i];break;}if(w[i][0]>loc){wd=w[i];break;}}
+    if(!wd)wd=w[w.length-1]||[0,0];show(h,k,wd[0],wd[1]);
+  }
+  /* 瀏覽器語音：接上 boundary；若引擎不回報，就依語速推算 */
+  function hookNative(u,L,orig){
+    if(!HLON||typeof u.addEventListener!=="function")return;
+    orig=orig==null?u.text:orig;
+    var h=prepare(orig,L);if(!h)return;
+    /* 唸出來的文字若多了「blank」，boundary 位置要扣掉這些補上的字母 */
+    var said=String(u.text||"");
+    if(said!==orig){var uc2=[],n2=0,re=/ blank /g,ins=[],m;while((m=re.exec(said)))ins.push([m.index,m.index+m[0].length]);
+      for(var i=0;i<=said.length;i++){uc2.push(n2);var inside=ins.some(function(r){return i>=r[0]&&i<r[1];});if(i<said.length&&!inside&&isW(said[i]))n2++;}
+      h.uc=uc2;}
+    var gotB=false,t0=0,tick=null;
+    function stop(){if(tick){clearInterval(tick);tick=null;}if(curHL===h){clearHL();curHL=null;}}
+    u.addEventListener("start",function(){curHL=h;t0=Date.now();atPos(h,0);
+      setTimeout(function(){if(gotB||curHL!==h)return;
+        var cps=(L==="zh"?4.6:13)*(+u.rate||1);
+        tick=setInterval(function(){if(curHL!==h){stop();return;}if(S.paused)return;
+          var p=Math.min(h.total-1,Math.floor((Date.now()-t0)/1000*cps));atPos(h,Math.max(0,p));},110);},650);});
+    u.addEventListener("boundary",function(e){if(e.name&&e.name!=="word")return;gotB=true;if(tick){clearInterval(tick);tick=null;}
+      curHL=h;atPos(h,h.uc[Math.min(e.charIndex||0,h.uc.length-1)]);});
+    u.addEventListener("end",stop);u.addEventListener("error",stop);
+  }
+  var curHL=null,raf=0;
+  /* AI 錄音：每格畫面依播放進度更新 */
+  function hookAudio(job){
+    cancelAnimationFrame(raf);
+    if(!job.hl)return;
+    curHL=job.hl;
+    (function loop(){
+      if(job.dead||cur!==job){return;}
+      var t=A.currentTime||0,m=job.marks||[],k=0;
+      while(k+1<m.length&&t>=m[k+1][0])k++;
+      job.i=k;
+      if(m[k]){var a=m[k][0]+0.06,b=m[k][1]-0.1;atFrac(job.hl,k,(t-a)/Math.max(0.15,b-a));}
+      raf=requestAnimationFrame(loop);
+    })();
+  }
+  function endHL(){cancelAnimationFrame(raf);curHL=null;clearHL();}
+
+  /* 有句子缺音檔：剩下的部分交回系統語音，保留原本的 onend */
+  function fallback(job){
+    var rest=job.parts.slice(job.i).join(job.L==="zh"?"":" ");
+    var u=job.u, v=new SpeechSynthesisUtterance(rest||u.text);
+    v.rate=u.rate;v.pitch=u.pitch;v.volume=u.volume;
+    if(!job.started)v.onstart=function(e){fire(u,"start",e);};
+    v.onend=function(e){cur=null;fire(u,"end",e);next();};
+    v.onerror=function(e){cur=null;fire(u,"error",e);next();};
+    natSpeak(v,job.L);
+  }
+  var BPS=5000; /* 40kbps CBR：每秒 5000 位元組 */
+  function jobBlob(job){
+    return pack().then(function(buf){
+      var parts=[],t=0,lead=IDX._lead;
+      if(lead){parts.push(buf.slice(lead[0],lead[0]+lead[1]));t=lead[1]/BPS;}
+      job.t0=t;job.marks=[];
+      job.keys.forEach(function(k){var o=IDX[k];job.marks.push([t,t+o[1]/BPS]);parts.push(buf.slice(o[0],o[0]+o[1]));t+=o[1]/BPS;});
+      job.total=t;
+      return URL.createObjectURL(new Blob(parts,{type:"audio/mpeg"}));
+    });
+  }
+  function playJob(job){
+    if(job.dead)return;
+    jobBlob(job).then(function(url){
+      if(job.dead){URL.revokeObjectURL(url);return;}
+      if(A.__url)try{URL.revokeObjectURL(A.__url);}catch(e){}
+      A.__url=url;A.src=url;
+      var base=job.L==="zh"?1:0.9;
+      var r=Math.max(0.5,Math.min(2,(+job.u.rate||1)/base));
+      A.playbackRate=r;A.defaultPlaybackRate=r;
+      try{A.preservesPitch=true;A.webkitPreservesPitch=true;}catch(e){}
+      A.volume=job.u.volume==null?1:job.u.volume;
+      A.onended=function(){if(job.dead)return;job.i=job.keys.length;endHL();cur=null;fire(job.u,"end");next();};
+      A.onerror=function(){if(job.dead)return;job.dead=true;job.i=0;fallback(job);};
+      if(paused)return;
+      var p=A.play();
+      if(!job.started){job.started=true;fire(job.u,"start");}
+      try{hookAudio(job);}catch(e){}
+      if(p&&p.catch)p.catch(function(err){
+        if(job.dead)return;job.dead=true;cur=null;
+        fire(job.u,"error",{error:"not-allowed",utterance:job.u});Q=[];
+      });
+    }).catch(function(){if(job.dead)return;job.dead=true;fallback(job);});
+  }
+  function next(){
+    var job=Q.shift(); if(!job){cur=null;return;}
+    cur=job; playJob(job);
+  }
+  S.speak=function(u){
+    if(!u)return nat.speak(u);
+    var L=langOf(u);
+    if(L==="zh"||MODE!=="ai")return natSpeak(u,L);
+    var parts=kkSplit(u.text,L);
+    var keys=parts.map(function(p){return kkKey(p,L);});
+    if(!parts.length||!keys.every(function(k){return KEYS.has(k);}))return natSpeak(u,L);
+    var hl=null;try{hl=prepare(u.text,L);}catch(e){}
+    Q.push({u:u,L:L,parts:parts,keys:keys,i:0,started:false,dead:false,hl:hl});
+    if(!cur)next();
+  };
+  S.cancel=function(){
+    Q=[]; paused=false; clearTimeout(pauseT); pauseT=null;
+    if(cur){cur.dead=true;cur=null;}
+    try{endHL();}catch(e){}
+    try{A.pause();}catch(e){}
+    nat.cancel();
+  };
+  /* 各頁的 Chrome 保活程式每 9 秒會「暫停→立刻繼續」一次。
+     那是給瀏覽器語音用的；AI 錄音若真的暫停再播，iPhone 會卡約一秒。
+     所以暫停先等 120 毫秒：這段時間內就收到「繼續」，視為保活，音檔不中斷。 */
+  var pauseT=null;
+  S.pause=function(){
+    if(cur){
+      clearTimeout(pauseT);
+      pauseT=setTimeout(function(){pauseT=null;if(cur){paused=true;try{A.pause();}catch(e){}}},120);
+      return;
+    }
+    nat.pause();
+  };
+  S.resume=function(){
+    if(pauseT){clearTimeout(pauseT);pauseT=null;return;}
+    if(paused){paused=false;if(cur){var p=A.play();if(p&&p.catch)p.catch(function(){});}return;}
+    nat.resume();
+  };
+  try{
+    var g=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(S),"speaking");
+    Object.defineProperty(S,"speaking",{configurable:true,get:function(){return !!cur||(g&&g.get?g.get.call(S):false);}});
+  }catch(e){}
+
+  /* ── 站長廣播看板：英文全文展開鈕 ── */
+  function paMore(){
+    var pa=document.querySelector("#pa"),en=document.querySelector("#paEn");
+    if(!pa||!en||pa.querySelector(".pa-more"))return;
+    var b=document.createElement("button");b.type="button";b.className="pa-more";b.textContent="英文全文 ▾";
+    b.addEventListener("click",function(){var o=pa.classList.toggle("en-open");b.textContent=o?"收合 ▴":"英文全文 ▾";});
+    en.insertAdjacentElement("afterend",b);
+    ["#paPlay","#paEnBtn"].forEach(function(sel){var x=document.querySelector(sel);x&&x.addEventListener("click",function(){pa.classList.add("en-open");b.textContent="收合 ▴";});});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paMore);else paMore();
+  /* ── 頁首「🔊 英文」下拉選單 ── */
+  var SAMPLE="Welcome aboard the Grammar Express. Next stop, Prepositions.";
+  function nm(v){return v?String(v.name).replace(/Microsoft |Google |\s*Online|\s*\(Natural\)|\s*-\s*(English|Chinese).*$/gi,"").trim():"";}
+  function label(){
+    var sel=document.querySelector("#enVoiceSel"); if(!sel)return;
+    var us=best.us,uk=best.uk;
+    sel.options[0].text="美式英文"+(us?"．"+nm(us):"（本裝置未提供）");
+    sel.options[1].text="英式英文"+(uk?"．"+nm(uk):"（本裝置未提供）");
+    sel.options[2].text="AI 錄音．Kokoro";
+    var tw=best.tw, h=document.querySelector("#zhVoiceHint");
+    if(h)h.textContent=tw?"中文："+nm(tw):"中文：系統預設";
+    sel.title="中文固定使用臺灣口音"+(tw?"（"+tw.name+"）":"");
+  }
+  function mount(){
+    if(document.querySelector("#enVoiceSel"))return;
+    var host=document.querySelector("header.top .brandline")||document.querySelector("header.top .headrow")||document.querySelector("header.top .brand");
+    if(!host)return;
+    var w=document.createElement("label"); w.className="vsel";
+    w.innerHTML='<span class="vsel-ic" aria-hidden="true">🔊</span><span class="vsel-t">英文</span>'+
+      '<select id="enVoiceSel" aria-label="英文語音">'+
+      '<option value="us">美式英文</option><option value="uk">英式英文</option><option value="ai">AI 錄音．Kokoro</option>'+
+      '</select><button type="button" class="vsel-hl" id="hlToggle" aria-pressed="'+HLON+'" title="朗讀時跟著標示正在唸的字" aria-label="跟讀亮高"><span aria-hidden="true">✨</span><span class="vsel-hl-t"> 跟讀亮高</span></button>'+
+      '<span class="vsel-zh" id="zhVoiceHint"></span>';
+    var bell=host.querySelector(".hd-bell");
+    if(bell)host.insertBefore(w,bell); else host.appendChild(w);
+    var sel=w.querySelector("select"); sel.value=MODE;
+    var tg=w.querySelector("#hlToggle");
+    tg.addEventListener("click",function(e){e.preventDefault();HLON=!HLON;tg.setAttribute("aria-pressed",String(HLON));
+      try{localStorage.setItem("station_hl",HLON?"1":"0");}catch(err){}if(!HLON)endHL();});
+    sel.addEventListener("change",function(){
+      MODE=sel.value; try{localStorage.setItem(MKEY,MODE);}catch(e){}
+      if(MODE==="ai")pack().catch(function(){});
+      S.cancel();
+      setTimeout(function(){var u=new SpeechSynthesisUtterance(SAMPLE);u.lang="en-US";u.rate=0.9;S.speak(u);},80);
+    });
+    label();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+  var css=document.createElement("style");
+  css.textContent=
+   ".vsel{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;color:var(--ink-soft,#69726D);white-space:nowrap;flex-wrap:wrap;justify-content:flex-end}"+
+   ".vsel-ic{font-size:13px}.vsel-t{font-weight:600;color:var(--ink,#3A403E)}"+
+   ".vsel select{font:inherit;font-size:12.5px;color:var(--ink,#3A403E);background:var(--card,#FFFDFA);border:1px solid var(--line,#E8E0D5);border-radius:999px;padding:5px 26px 5px 10px;max-width:190px;"+
+   "appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);"+
+   "background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}"+
+   ".vsel select:focus-visible{outline:3px solid rgba(37,111,92,.45);outline-offset:1px}"+
+   "::highlight(kk-sent){background-color:rgba(79,175,146,.17)}"+
+   "::highlight(kk-word){background-color:rgba(255,206,84,.72);color:#2B2F2D}"+
+   ".kk-cap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:85;width:min(680px,calc(100% - 24px));"+
+   "background:rgba(255,253,250,.97);border:1px solid var(--line,#E8E0D5);border-radius:16px;box-shadow:0 10px 30px rgba(40,44,48,.18);padding:12px 40px 12px 16px;"+
+   "transition:transform .28s ease,opacity .28s ease;opacity:0;pointer-events:none}"+
+   ".kk-cap.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}"+
+   ".kk-cap.above-tab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}"+
+   ".kk-cap-t{max-height:min(30vh,190px);overflow:auto;font-size:15.5px;line-height:1.95;color:var(--ink,#3A403E);overscroll-behavior:contain}"+
+   ".kk-cap-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--ink-soft,#69726D);font-size:14px;cursor:pointer}"+
+   ".kk-cap-x:hover{background:rgba(0,0,0,.05)}"+
+   "@media (prefers-reduced-motion:reduce){.kk-cap{transition:none}}"+
+   ".kk-reading{background:rgba(255,206,84,.32);border-radius:4px;box-shadow:0 0 0 3px rgba(255,206,84,.32)}"+
+   ".vsel-hl{font:inherit;font-size:11.5px;border:1px solid var(--line,#E8E0D5);background:var(--card,#FFFDFA);color:var(--ink-soft,#69726D);border-radius:999px;padding:4px 9px;cursor:pointer}"+
+   ".vsel-hl[aria-pressed=true]{background:#FFF1C9;border-color:#E9C66A;color:#6F561F;font-weight:600}"+
+   ".headrow .vsel-hl{display:none}"+
+   ".vsel-zh{flex-basis:100%;text-align:right;font-size:10.5px;opacity:.85}"+
+   "header.top .brandline,header.top .brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}"+
+   ".headrow .vsel{margin-left:auto;margin-right:6px}.headrow .vsel-t,.headrow .vsel-zh{display:none}.headrow .vsel select{max-width:132px}"+
+   "@media(max-width:520px){.vsel-hl-t{display:none}.vsel-t{display:none}.brandline .vsel,.brand .vsel{flex-basis:100%;justify-content:flex-start;margin-left:0}.brandline .vsel-zh,.brand .vsel-zh{flex-basis:auto;text-align:left}}";
+  (document.head||document.documentElement).appendChild(css);
+})();
+
+</script>
+<!-- KOKORO-END -->
 <script>
 /* 防護：找不到元素時回傳一個安靜的替身，避免整支腳本中斷 */
 (function(){

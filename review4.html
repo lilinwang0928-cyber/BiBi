@@ -4033,6 +4033,59 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   .opt{border-width:1.5px}
 }
 /* ===OPT3-END=== */
+/* ===OPT4-START=== */
+/* ═══ 優化層 IV　版面整理 ═══ */
+/* 被當成按鈕用的連結：不再出現預設藍色底線 */
+a.btn,a.stop{text-decoration:none}
+a.btn:not(.solid){color:var(--ink)}
+a.stop{color:inherit}
+/* 路線總複習頁：頁首與內文對齊，不再貼著視窗邊緣 */
+header.top:not(:has(> .wrap)){padding:10px max(16px,calc((100% - 928px) / 2)) 0}
+header.top:not(:has(> .wrap)) > nav{padding-bottom:10px}
+header.top .back{color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;background:var(--card)}
+/* 手機不再出現左右捲動 */
+main.wrap,.view{min-width:0}
+header.top nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs > .pill{flex:0 0 auto}
+.track{max-width:100%}
+/* 語音選單：收成一行 */
+.vsel{gap:6px}
+.vsel select{padding:4px 24px 4px 10px;font-size:12px;max-width:170px;background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%}
+.vsel-zh{display:none}
+@media(max-width:520px){
+  .headrow .vsel select{max-width:118px}
+}
+/* 站長廣播看板：字級與留白收斂，少占三分之一畫面 */
+.pa-zh{font-size:15px;line-height:1.75;margin-top:8px;margin-bottom:4px}
+.pa-en{font-size:12px;line-height:1.6}
+/* 英文先收成兩行，點「英文全文」或播放英文時展開 */
+.pa:not(.en-open) .pa-en{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:3.2em;padding-bottom:0;margin-bottom:0}
+.pa-more{display:block;margin:2px 0 10px auto;background:none;border:0;color:#8FD2FF;font:inherit;font-size:11.5px;letter-spacing:.06em;cursor:pointer;padding:4px 14px}
+.pa.en-open .pa-more{opacity:.7}
+@media(max-width:520px){.pa-zh{font-size:14.5px}.pa-en{font-size:11.5px}}
+/* 沿途風景：本篇沒有出現的軌道收成小標籤 */
+.rails{display:flex;flex-wrap:wrap;gap:8px}
+.rails > .rail{flex:1 1 100%;min-width:0}
+.rails > .rail:has(> .rail-empty){flex:0 1 auto;padding:5px 12px;min-height:0;opacity:.62}
+.rails > .rail:has(> .rail-empty) .rail-label{display:inline-flex;gap:6px;align-items:baseline;font-size:11px;letter-spacing:.04em;border:0;padding:0;margin:0;min-width:0}
+
+.rails > .rail:has(> .rail-empty) .rail-empty{font-size:11px;margin-left:6px}
+/* 嗶嗶站長浮動鈕：手機上往右收，少擋內文 */
+@media(max-width:600px){#bibi{right:-12px;opacity:.96}}
+/* 首頁底部分頁列：寬螢幕不再散到兩端 */
+@media(min-width:900px){.tabbar{padding-inline:max(12px,calc((100% - 720px) / 2))}}
+@media(min-width:900px){.pa:not(.en-open) .pa-en{display:block;-webkit-line-clamp:unset;max-height:none}.pa-more{display:none}}
+/* 失物招領處的嗶嗶站長：臉改用 CSS 畫，各裝置比例一致（原本用 ◕‿◕ 字元，iPhone 會撐破螢幕） */
+.k-screen{width:40px;height:26px;left:9px;top:22px;overflow:hidden}
+.k-screen > i{position:absolute;display:block}
+.k-eye{top:8px;width:5px;height:5px;border-radius:50%;background:#8FD2FF;box-shadow:0 0 5px rgba(120,200,255,.85)}
+.k-eye.l{left:9px}.k-eye.r{right:9px}
+.k-mouth{left:50%;top:17px;width:8px;height:3px;margin-left:-4px;border:1.5px solid #8FD2FF;border-top:0;border-radius:0 0 5px 5px;box-shadow:0 2px 4px -1px rgba(120,200,255,.6)}
+.k-lens{top:5px;width:13px;height:9px;border:1.5px solid #D9B25E;border-top-width:0;border-radius:0 0 7px 7px}
+.k-lens.l{left:5px}.k-lens.r{right:5px}
+.k-bridge{left:50%;top:5px;width:4px;height:1.5px;margin-left:-2px;background:#D9B25E}
+/* ===OPT4-END=== */
 </style>
 </head>
 <body data-line="p4">
@@ -4446,7 +4499,7 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   <div id="mixBoard" hidden></div>
 </section>
 
-<p class="footline">溯源，塑局<span class="build-ver">v2026.10.03</span></p>
+<p class="footline">溯源，塑局<span class="build-ver">v2026.12.02b</span></p>
 </main>
 
 <div class="bibi" id="bibi" data-state="idle">
@@ -4459,6 +4512,459 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   </button>
 </div>
 
+<!-- KOKORO-START -->
+<script>
+/* ═══ 語音層 ═══
+   全站的朗讀都經過這一層：
+   ・中文：一律用這台裝置上最接近真人的臺灣口音語音（zh-TW）
+   ・英文：由頁首「🔊 英文」下拉選單決定——
+       美式英文／英式英文：挑這台裝置上最接近真人的瀏覽器語音
+       AI 錄音：播放事先用 Kokoro 錄好的音檔（缺句時自動改回美式瀏覽器語音）
+   原本各引擎的 onstart／onend 佇列、暫停、取消、語速都照常運作。 */
+(function(){
+  var S=window.speechSynthesis;
+  if(!S||window.__kkOn)return; window.__kkOn=1;
+  /* 句子切分＋雜湊：離線產生音檔與網頁執行期共用同一套規則 */
+function kkNorm(t){return String(t||"").replace(/<[^>]+>/g,"").replace(/\*\*/g,"").replace(/[\s ]+/g," ").trim();}
+function kkSplit(t,lang){
+  t=kkNorm(t); if(!t)return [];
+  let parts;
+  if(/^zh/i.test(lang)){
+    parts=t.split(/(?<=[。！？!?；…])\s*/);
+  }else{
+    parts=t.split(/(?<!\b(?:Mr|Mrs|Ms|Dr|St|a\.m|p\.m|e\.g|i\.e|vs))(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z0-9])/);
+  }
+  return parts.map(s=>s.trim()).filter(s=>s&&/[\p{L}\p{N}]/u.test(s));
+}
+function kkHash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ("0000000"+h.toString(16)).slice(-8);}
+function kkKey(chunk,lang){return (/^zh/i.test(lang)?"z":"e")+kkHash(chunk);}
+  var PACK="audio/review4.mp3", IDX={"_lead":[0,1800],"e056c1458":[1800,3240],"e05ad9e26":[5040,22560],"e05e327b5":[27600,8160],"e08d2ece2":[35760,3600],"e0f29c2a6":[39360,3000],"e107c583b":[42360,13920],"e147e763d":[56280,16440],"e16e2c1f2":[72720,3480],"e25b1085f":[76200,5880],"e2af42a8f":[82080,3360],"e2f4bd506":[85440,3840],"e2f9937be":[89280,4200],"e3415810f":[93480,12240],"e342bea3f":[105720,3840],"e34d20871":[109560,14520],"e35165c1d":[124080,15960],"e3871a3fa":[140040,3240],"e4024f153":[143280,2760],"e406f344d":[146040,3000],"e43098521":[149040,21840],"e44b0f99b":[170880,10200],"e452d3dab":[181080,9000],"e45881a5e":[190080,12000],"e469ef9f5":[202080,11640],"e4b4e577c":[213720,12600],"e4e388f15":[226320,3000],"e621cd814":[229320,3240],"e63e4aed3":[232560,4200],"e6a4d1ecf":[236760,7320],"e6ac90451":[244080,14520],"e6ea33cb3":[258600,22320],"e794325b0":[280920,22560],"e7acc9225":[303480,9720],"e805f81c6":[313200,3360],"e8392c48b":[316560,12720],"e83edf07c":[329280,4200],"e8a452d46":[333480,12840],"e8d89b864":[346320,12120],"e926fa419":[358440,14520],"e929c4da0":[372960,4680],"e93a6aee8":[377640,8640],"e95a961f2":[386280,9000],"e987c9f8c":[395280,6000],"e9a6320f7":[401280,3720],"ea32afaff":[405000,8880],"ea4fd4936":[413880,13320],"ea91ccb89":[427200,9840],"eadfe7496":[437040,6360],"eae576e82":[443400,4800],"eb4f9b824":[448200,4560],"eb63d7497":[452760,29040],"eb8ed0e51":[481800,19560],"eb90d1d0b":[501360,6360],"eba4fbee2":[507720,3600],"ec5c23c2a":[511320,3240],"ec7eb512c":[514560,3000],"ecb18332c":[517560,3360],"ecdda0ffa":[520920,4440],"ed746b81c":[525360,10320],"ed9836fdf":[535680,8880],"ee330335b":[544560,4080],"ef0743965":[548640,3480],"ef5ce03fb":[552120,3480],"ef7016f5d":[555600,8280],"ef7372cda":[563880,4800],"ef937f07c":[568680,12120],"efc060a1f":[580800,10200],"efc0db9a7":[591000,12360],"efc3106aa":[603360,7200],"efd09beeb":[610560,17880],"efe4e8a11":[628440,12960],"efebebe47":[641400,4440],"eff6442e6":[645840,9960]};   /* 本頁英文語音包：每段 [起始位元組, 長度] */
+  var KEYS={has:function(k){return Object.prototype.hasOwnProperty.call(IDX,k);}};
+  var packP=null;
+  function pack(){
+    if(!packP)packP=fetch(PACK).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+      .catch(function(e){packP=null;throw e;});
+    return packP;
+  }
+  var MKEY="station_en_voice", MODE="ai";
+  try{var m0=localStorage.getItem(MKEY);if(m0==="us"||m0==="uk"||m0==="ai")MODE=m0;}catch(e){}
+  try{
+    var q=new URLSearchParams(location.search).get("voice");
+    if(q==="us"||q==="uk"||q==="ai"){MODE=q;localStorage.setItem(MKEY,q);}
+    if(q==="system"){MODE="us";localStorage.setItem(MKEY,"us");}
+  }catch(e){}
+
+  /* ── 挑最接近真人的瀏覽器語音 ── */
+  var PREF={
+    tw:/HsiaoChen|HsiaoYu|YunJhe|Mei-?Jia|美佳|Hanhan|Yating|Zhiwei|國語.*臺灣|國語.*台灣|Taiwan/i,
+    us:/Aria|Jenny|Ava|Andrew|Emma|Brian|Michelle|Guy|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Google US English/i,
+    uk:/Sonia|Libby|Ryan|Maisie|Thomas|Serena|Daniel|Kate|Stephanie|Arthur|Martha|Google UK English/i
+  };
+  var LANG={tw:/^(zh[-_]tw|cmn[-_]hant[-_]tw|zh[-_]hant[-_]tw)/i,us:/^en[-_]us/i,uk:/^en[-_]gb/i};
+  var NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i;
+  function score(v,kind){
+    var n=v.name||"", s=0;
+    if(/Natural|Neural|Online/i.test(n))s+=120;
+    if(/Premium/i.test(n))s+=100; else if(/Enhanced|Siri/i.test(n))s+=80;
+    if(/Google/i.test(n))s+=55;
+    if(PREF[kind].test(n))s+=40;
+    if(NOVELTY.test(n))s-=300;
+    if(v.default)s+=3;
+    return s;
+  }
+  var best={};
+  function pick(kind){
+    var vs=[];try{vs=S.getVoices()||[];}catch(e){}
+    var cand=vs.filter(function(v){return LANG[kind].test(v.lang||"");});
+    if(!cand.length&&kind==="tw")cand=vs.filter(function(v){return /^zh/i.test(v.lang||"")&&PREF.tw.test(v.name||"");});
+    cand.sort(function(a,b){return score(b,kind)-score(a,kind);});
+    best[kind]=cand[0]||null;
+    return best[kind];
+  }
+  function voiceFor(kind){return best[kind]||pick(kind);}
+  function refresh(){best={};pick("tw");pick("us");pick("uk");label();}
+  try{S.addEventListener&&S.addEventListener("voiceschanged",refresh);}catch(e){}
+  setTimeout(refresh,300);setTimeout(refresh,1500);
+
+  var nat={speak:S.speak.bind(S),cancel:S.cancel.bind(S),pause:S.pause.bind(S),resume:S.resume.bind(S)};
+  var A=new Audio(); A.preload="auto"; A.setAttribute("playsinline","");
+  var Q=[], cur=null, paused=false, blobs={};
+
+  /* iOS／Chrome：第一次點擊時讓同一個 Audio 元素先播一次靜音，之後就能自由播放 */
+  var unlocked=false;
+  function unlock(){
+    if(unlocked)return; unlocked=true; if(MODE==="ai")pack().catch(function(){});
+    try{A.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAwAAYGBgYGBgYGBgYGBgYGBgYICAgICAgICAgICAgICAgICAoKCgoKCgoKCgoKCgoKCgoMDAwMDAwMDAwMDAwMDAwMDA4ODg4ODg4ODg4ODg4ODg4OD/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDwAAAAAAAAAMArPq/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+      var p=A.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+  ["pointerdown","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true});});
+
+  function langOf(u){return /^zh/i.test(u.lang||(u.voice&&u.voice.lang)||"")?"zh":"en";}
+  /* 中文句子裡單獨出現的字尾（ed、es、ly…）不是單字，改成逐字母唸：E D */
+  var SUFFIX=/(^|[^A-Za-z'’])(ed|es|ly|er|est|ies|ied|ves)(?![A-Za-z'’])/g;
+  function spellSuffix(t){return String(t).replace(SUFFIX,function(m,pre,w){return (pre==="-"?"":pre)+" "+w.toUpperCase().split("").join(" ")+" ";});}
+  function natSpeak(u,L){
+    var orig=String(u.text||""),spoken=orig;
+    try{
+      if(L==="zh")spoken=spellSuffix(spoken);
+      else spoken=spoken.replace(/_{2,}/g," blank ");   /* 填空線唸成 blank */
+      if(spoken!==orig)u.text=spoken;
+    }catch(e){}
+    var kind=L==="zh"?"tw":(MODE==="uk"?"uk":"us");
+    var v=voiceFor(kind);
+    try{u.lang=kind==="tw"?"zh-TW":(kind==="uk"?"en-GB":"en-US");if(v)u.voice=v;else u.voice=null;}catch(e){}
+    try{hookNative(u,L,orig);}catch(e){}
+    return nat.speak(u);
+  }
+  function getBlob(k){
+    if(!blobs[k])blobs[k]=pack().then(function(buf){var o=IDX[k];
+        return URL.createObjectURL(new Blob([buf.slice(o[0],o[0]+o[1])],{type:"audio/mpeg"}));})
+      .catch(function(e){delete blobs[k];throw e;});
+    return blobs[k];
+  }
+  function fire(u,name,ev){try{if(typeof u["on"+name]==="function")u["on"+name](ev||{utterance:u});}catch(e){}}
+
+  /* ═══ 跟讀亮高 ═══
+     朗讀時，畫面上對應的句子淡淡打底，正在唸的詞用螢光筆標出。
+     ・瀏覽器語音：依語音引擎回報的字詞位置（boundary 事件）；收不到時依語速推算
+     ・AI 錄音：每句各有音檔，句子位置精準；句內依播放進度與詞長推算
+     用 CSS Custom Highlight API 標示，不改動頁面結構；舊瀏覽器退回整段打底 */
+  var HLON=true; try{HLON=localStorage.getItem("station_hl")!=="0";}catch(e){}
+  var HAS_HL=!!(window.CSS&&CSS.highlights&&typeof window.Highlight==="function");
+  var lastClick=null;
+  document.addEventListener("pointerdown",function(e){lastClick=e.target;},{capture:true,passive:true});
+  document.addEventListener("click",function(e){lastClick=e.target;},{capture:true,passive:true});
+  var WRX=/[\p{L}\p{N}]/u;
+  function isW(c){return WRX.test(c);}
+  var SEG=null; try{SEG=new Intl.Segmenter(undefined,{granularity:"word"});}catch(e){}
+
+  /* 把一段文字壓成「只剩字母數字」的字串，並記住每個字元在原文的位置 */
+  function compact(t){var c="",pos=[];for(var i=0;i<t.length;i++){var ch=t[i];if(isW(ch)){c+=ch.toLowerCase();pos.push(i);}}return{c:c,pos:pos};}
+  /* 句子裡的每個詞 → 在壓縮字串中的 [起, 迄) */
+  function words(t){
+    var out=[],ci=0,cidx=[];for(var i=0;i<=t.length;i++){cidx.push(ci);if(i<t.length&&isW(t[i]))ci++;}
+    if(SEG){var it=SEG.segment(t);for(var s of it){if(s.isWordLike===false)continue;var a=cidx[s.index],b=cidx[s.index+s.segment.length];if(b>a)out.push([a,b]);}}
+    else{var re=/[\p{L}\p{N}'’]+/gu,m;while((m=re.exec(t))){var a2=cidx[m.index],b2=cidx[m.index+m[0].length];if(b2>a2)out.push([a2,b2]);}}
+    if(!out.length&&ci)out.push([0,ci]);
+    return out;
+  }
+  function visible(n){var el=n&&n.parentElement;if(!el)return false;try{return el.getClientRects().length>0;}catch(e){return true;}}
+  /* 把某個容器的可見文字壓縮並建立「壓縮位置 → 文字節點」對照 */
+  function domMap(root){
+    var c="",nodes=[],offs=[];
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentElement;if(!p)return 2;
+      if(/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SELECT|OPTION|TEXTAREA)$/.test(p.tagName))return 2;
+      if(p.closest&&p.closest(".vsel,[aria-hidden=true]"))return 2;
+      return 1;}});
+    var n;while((n=tw.nextNode())){var t=n.nodeValue;for(var i=0;i<t.length;i++){if(isW(t[i])){c+=t[i].toLowerCase();nodes.push(n);offs.push(i);}}}
+    return{c:c,nodes:nodes,offs:offs};
+  }
+  function findIn(m,needle,from){
+    var i=m.c.indexOf(needle,from||0);
+    while(i>=0){if(visible(m.nodes[i]))return i;i=m.c.indexOf(needle,i+1);}
+    return -1;
+  }
+  function prepare(text,L){
+    if(!HLON||!text)return null;
+    var chunks=kkSplit(text,L).map(function(t){var cp=compact(t);return{t:t,c:cp.c,w:words(t),m:null,base:-1};});
+    if(!chunks.length)return null;
+    /* 由近到遠找容器：剛剛點的按鈕往上找，最後才找整頁 */
+    var roots=[],el=lastClick&&lastClick.nodeType===1?lastClick:(lastClick&&lastClick.parentElement);
+    for(var k=0;el&&k<7;k++){roots.push(el);el=el.parentElement;}
+    var pa=document.querySelector("#pa:not([hidden]),.pa:not([hidden])");if(pa)roots.push(pa);
+    roots.push(document.body);
+    var maps=new Map(),from=new Map();
+    function mapOf(r){if(!maps.has(r))maps.set(r,domMap(r));return maps.get(r);}
+    var home=null;
+    chunks.forEach(function(ch){
+      if(ch.c.length<2)return;
+      var tryR=home?[home,document.body]:roots;
+      for(var j=0;j<tryR.length;j++){
+        var r=tryR[j];if(!r)continue;
+        var mm=mapOf(r),at=findIn(mm,ch.c,from.get(r)||0);
+        if(at<0&&from.get(r))at=findIn(mm,ch.c,0);
+        if(at>=0){try{var pe=mm.nodes[at].parentElement,pp=pe&&pe.closest&&pe.closest(".pa");if(pp&&pe.closest(".pa-en"))pp.classList.add("en-open");}catch(e){}
+          ch.m=mm;ch.base=at;from.set(r,at+ch.c.length);if(!home&&r!==document.body)home=r;break;}
+      }
+    });
+    if(!chunks.some(function(c){return c.base>=0;})){
+      /* 畫面上沒有這段文字（例如本站導覽的口語稿）→ 用跟讀字幕列顯示 */
+      var cap=caption(chunks);if(!cap)return null;
+      var cm=domMap(cap),pos=0;
+      chunks.forEach(function(ch){if(!ch.c)return;var at=cm.c.indexOf(ch.c,pos);if(at>=0){ch.m=cm;ch.base=at;pos=at+ch.c.length;}});
+      if(!chunks.some(function(c){return c.base>=0;}))return null;
+      capOwner=chunks;
+    }
+    /* 原文位置 → 壓縮位置（給 boundary 事件用） */
+    var uc=[],n=0;for(var i=0;i<=text.length;i++){uc.push(n);if(i<text.length&&isW(text[i]))n++;}
+    var cum=[],s=0;chunks.forEach(function(c){cum.push(s);s+=c.c.length;});
+    return{ch:chunks,uc:uc,cum:cum,total:s,L:L,last:""};
+  }
+  function rng(ch,a,b){
+    if(!ch||ch.base<0||b<=a)return null;
+    var m=ch.m,i0=ch.base+a,i1=ch.base+Math.min(b,ch.c.length)-1;
+    if(!m.nodes[i0]||!m.nodes[i1])return null;
+    try{var r=document.createRange();r.setStart(m.nodes[i0],m.offs[i0]);r.setEnd(m.nodes[i1],m.offs[i1]+1);return r;}catch(e){return null;}
+  }
+  var capEl=null,capOwner=null,capT=null;
+  function caption(chunks){
+    if(!document.body)return null;
+    if(!capEl){
+      capEl=document.createElement("div");capEl.className="kk-cap";capEl.setAttribute("role","status");
+      capEl.innerHTML='<button type="button" class="kk-cap-x" aria-label="關閉字幕">✕</button><div class="kk-cap-t"></div>';
+      capEl.querySelector(".kk-cap-x").addEventListener("click",function(){capEl.classList.remove("on");});
+      document.body.appendChild(capEl);
+    }
+    clearTimeout(capT);
+    var box=capEl.querySelector(".kk-cap-t");box.textContent="";
+    chunks.forEach(function(ch){var sp=document.createElement("span");sp.textContent=ch.t+" ";box.appendChild(sp);});
+    box.scrollTop=0;capEl.classList.add("on");
+    if(document.querySelector("#tabBar"))capEl.classList.add("above-tab");
+    return box;
+  }
+  function hideCaption(){if(!capEl)return;clearTimeout(capT);capT=setTimeout(function(){capEl.classList.remove("on");},900);}
+  var hiS=null,hiW=null,oldEl=null;
+  if(HAS_HL){hiS=new Highlight();hiW=new Highlight();try{CSS.highlights.set("kk-sent",hiS);CSS.highlights.set("kk-word",hiW);}catch(e){HAS_HL=false;}}
+  function clearHL(){
+    if(hiS){hiS.clear();hiW.clear();}
+    hideCaption();
+    if(oldEl){oldEl.classList.remove("kk-reading");oldEl=null;}
+  }
+  function show(h,k,a,b){
+    if(!h||!HLON)return;
+    var ch=h.ch[k];if(!ch||ch.base<0)return;
+    var key=k+":"+a+":"+b;if(h.last===key)return;h.last=key;
+    var rs=rng(ch,0,ch.c.length),rw=rng(ch,a,b);
+    if(HAS_HL){hiS.clear();hiW.clear();if(rs)hiS.add(rs);if(rw)hiW.add(rw);}
+    else{var el=rs&&rs.startContainer.parentElement;if(el!==oldEl){if(oldEl)oldEl.classList.remove("kk-reading");if(el)el.classList.add("kk-reading");oldEl=el;}}
+    /* 唸到畫面外就輕輕捲過去 */
+    if(rs&&h.lastK!==k){h.lastK=k;try{var box=rs.getBoundingClientRect(),vh=window.innerHeight||800;
+      var el2=rs.startContainer.parentElement, cb=el2&&el2.closest&&el2.closest(".kk-cap-t");
+      if(cb){cb.scrollTop=Math.max(0,el2.offsetTop-cb.offsetTop-8);}
+      else if(box.height&&(box.bottom<60||box.top>vh-60)){el2&&el2.scrollIntoView&&el2.scrollIntoView({block:"center",behavior:"smooth"});}}catch(e){}}
+  }
+  /* 在第 k 句中，依「進度比例」挑出正在唸的詞 */
+  function atFrac(h,k,f){
+    var ch=h&&h.ch[k];if(!ch)return;
+    var w=ch.w,tot=0,i;for(i=0;i<w.length;i++)tot+=w[i][1]-w[i][0]+1.2;
+    var x=Math.max(0,Math.min(.999,f))*tot,acc=0;
+    for(i=0;i<w.length;i++){acc+=w[i][1]-w[i][0]+1.2;if(acc>=x)break;}
+    var wd=w[Math.min(i,w.length-1)]||[0,0];show(h,k,wd[0],wd[1]);
+  }
+  /* 整段壓縮位置 → 第幾句、句內位置 */
+  function atPos(h,p){
+    if(!h)return;var k=0;while(k+1<h.cum.length&&h.cum[k+1]<=p)k++;
+    var loc=p-h.cum[k],w=h.ch[k].w,wd=null;
+    for(var i=0;i<w.length;i++){if(w[i][0]<=loc&&loc<w[i][1]){wd=w[i];break;}if(w[i][0]>loc){wd=w[i];break;}}
+    if(!wd)wd=w[w.length-1]||[0,0];show(h,k,wd[0],wd[1]);
+  }
+  /* 瀏覽器語音：接上 boundary；若引擎不回報，就依語速推算 */
+  function hookNative(u,L,orig){
+    if(!HLON||typeof u.addEventListener!=="function")return;
+    orig=orig==null?u.text:orig;
+    var h=prepare(orig,L);if(!h)return;
+    /* 唸出來的文字若多了「blank」，boundary 位置要扣掉這些補上的字母 */
+    var said=String(u.text||"");
+    if(said!==orig){var uc2=[],n2=0,re=/ blank /g,ins=[],m;while((m=re.exec(said)))ins.push([m.index,m.index+m[0].length]);
+      for(var i=0;i<=said.length;i++){uc2.push(n2);var inside=ins.some(function(r){return i>=r[0]&&i<r[1];});if(i<said.length&&!inside&&isW(said[i]))n2++;}
+      h.uc=uc2;}
+    var gotB=false,t0=0,tick=null;
+    function stop(){if(tick){clearInterval(tick);tick=null;}if(curHL===h){clearHL();curHL=null;}}
+    u.addEventListener("start",function(){curHL=h;t0=Date.now();atPos(h,0);
+      setTimeout(function(){if(gotB||curHL!==h)return;
+        var cps=(L==="zh"?4.6:13)*(+u.rate||1);
+        tick=setInterval(function(){if(curHL!==h){stop();return;}if(S.paused)return;
+          var p=Math.min(h.total-1,Math.floor((Date.now()-t0)/1000*cps));atPos(h,Math.max(0,p));},110);},650);});
+    u.addEventListener("boundary",function(e){if(e.name&&e.name!=="word")return;gotB=true;if(tick){clearInterval(tick);tick=null;}
+      curHL=h;atPos(h,h.uc[Math.min(e.charIndex||0,h.uc.length-1)]);});
+    u.addEventListener("end",stop);u.addEventListener("error",stop);
+  }
+  var curHL=null,raf=0;
+  /* AI 錄音：每格畫面依播放進度更新 */
+  function hookAudio(job){
+    cancelAnimationFrame(raf);
+    if(!job.hl)return;
+    curHL=job.hl;
+    (function loop(){
+      if(job.dead||cur!==job){return;}
+      var t=A.currentTime||0,m=job.marks||[],k=0;
+      while(k+1<m.length&&t>=m[k+1][0])k++;
+      job.i=k;
+      if(m[k]){var a=m[k][0]+0.06,b=m[k][1]-0.1;atFrac(job.hl,k,(t-a)/Math.max(0.15,b-a));}
+      raf=requestAnimationFrame(loop);
+    })();
+  }
+  function endHL(){cancelAnimationFrame(raf);curHL=null;clearHL();}
+
+  /* 有句子缺音檔：剩下的部分交回系統語音，保留原本的 onend */
+  function fallback(job){
+    var rest=job.parts.slice(job.i).join(job.L==="zh"?"":" ");
+    var u=job.u, v=new SpeechSynthesisUtterance(rest||u.text);
+    v.rate=u.rate;v.pitch=u.pitch;v.volume=u.volume;
+    if(!job.started)v.onstart=function(e){fire(u,"start",e);};
+    v.onend=function(e){cur=null;fire(u,"end",e);next();};
+    v.onerror=function(e){cur=null;fire(u,"error",e);next();};
+    natSpeak(v,job.L);
+  }
+  var BPS=5000; /* 40kbps CBR：每秒 5000 位元組 */
+  function jobBlob(job){
+    return pack().then(function(buf){
+      var parts=[],t=0,lead=IDX._lead;
+      if(lead){parts.push(buf.slice(lead[0],lead[0]+lead[1]));t=lead[1]/BPS;}
+      job.t0=t;job.marks=[];
+      job.keys.forEach(function(k){var o=IDX[k];job.marks.push([t,t+o[1]/BPS]);parts.push(buf.slice(o[0],o[0]+o[1]));t+=o[1]/BPS;});
+      job.total=t;
+      return URL.createObjectURL(new Blob(parts,{type:"audio/mpeg"}));
+    });
+  }
+  function playJob(job){
+    if(job.dead)return;
+    jobBlob(job).then(function(url){
+      if(job.dead){URL.revokeObjectURL(url);return;}
+      if(A.__url)try{URL.revokeObjectURL(A.__url);}catch(e){}
+      A.__url=url;A.src=url;
+      var base=job.L==="zh"?1:0.9;
+      var r=Math.max(0.5,Math.min(2,(+job.u.rate||1)/base));
+      A.playbackRate=r;A.defaultPlaybackRate=r;
+      try{A.preservesPitch=true;A.webkitPreservesPitch=true;}catch(e){}
+      A.volume=job.u.volume==null?1:job.u.volume;
+      A.onended=function(){if(job.dead)return;job.i=job.keys.length;endHL();cur=null;fire(job.u,"end");next();};
+      A.onerror=function(){if(job.dead)return;job.dead=true;job.i=0;fallback(job);};
+      if(paused)return;
+      var p=A.play();
+      if(!job.started){job.started=true;fire(job.u,"start");}
+      try{hookAudio(job);}catch(e){}
+      if(p&&p.catch)p.catch(function(err){
+        if(job.dead)return;job.dead=true;cur=null;
+        fire(job.u,"error",{error:"not-allowed",utterance:job.u});Q=[];
+      });
+    }).catch(function(){if(job.dead)return;job.dead=true;fallback(job);});
+  }
+  function next(){
+    var job=Q.shift(); if(!job){cur=null;return;}
+    cur=job; playJob(job);
+  }
+  S.speak=function(u){
+    if(!u)return nat.speak(u);
+    var L=langOf(u);
+    if(L==="zh"||MODE!=="ai")return natSpeak(u,L);
+    var parts=kkSplit(u.text,L);
+    var keys=parts.map(function(p){return kkKey(p,L);});
+    if(!parts.length||!keys.every(function(k){return KEYS.has(k);}))return natSpeak(u,L);
+    var hl=null;try{hl=prepare(u.text,L);}catch(e){}
+    Q.push({u:u,L:L,parts:parts,keys:keys,i:0,started:false,dead:false,hl:hl});
+    if(!cur)next();
+  };
+  S.cancel=function(){
+    Q=[]; paused=false; clearTimeout(pauseT); pauseT=null;
+    if(cur){cur.dead=true;cur=null;}
+    try{endHL();}catch(e){}
+    try{A.pause();}catch(e){}
+    nat.cancel();
+  };
+  /* 各頁的 Chrome 保活程式每 9 秒會「暫停→立刻繼續」一次。
+     那是給瀏覽器語音用的；AI 錄音若真的暫停再播，iPhone 會卡約一秒。
+     所以暫停先等 120 毫秒：這段時間內就收到「繼續」，視為保活，音檔不中斷。 */
+  var pauseT=null;
+  S.pause=function(){
+    if(cur){
+      clearTimeout(pauseT);
+      pauseT=setTimeout(function(){pauseT=null;if(cur){paused=true;try{A.pause();}catch(e){}}},120);
+      return;
+    }
+    nat.pause();
+  };
+  S.resume=function(){
+    if(pauseT){clearTimeout(pauseT);pauseT=null;return;}
+    if(paused){paused=false;if(cur){var p=A.play();if(p&&p.catch)p.catch(function(){});}return;}
+    nat.resume();
+  };
+  try{
+    var g=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(S),"speaking");
+    Object.defineProperty(S,"speaking",{configurable:true,get:function(){return !!cur||(g&&g.get?g.get.call(S):false);}});
+  }catch(e){}
+
+  /* ── 站長廣播看板：英文全文展開鈕 ── */
+  function paMore(){
+    var pa=document.querySelector("#pa"),en=document.querySelector("#paEn");
+    if(!pa||!en||pa.querySelector(".pa-more"))return;
+    var b=document.createElement("button");b.type="button";b.className="pa-more";b.textContent="英文全文 ▾";
+    b.addEventListener("click",function(){var o=pa.classList.toggle("en-open");b.textContent=o?"收合 ▴":"英文全文 ▾";});
+    en.insertAdjacentElement("afterend",b);
+    ["#paPlay","#paEnBtn"].forEach(function(sel){var x=document.querySelector(sel);x&&x.addEventListener("click",function(){pa.classList.add("en-open");b.textContent="收合 ▴";});});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paMore);else paMore();
+  /* ── 頁首「🔊 英文」下拉選單 ── */
+  var SAMPLE="Welcome aboard the Grammar Express. Next stop, Prepositions.";
+  function nm(v){return v?String(v.name).replace(/Microsoft |Google |\s*Online|\s*\(Natural\)|\s*-\s*(English|Chinese).*$/gi,"").trim():"";}
+  function label(){
+    var sel=document.querySelector("#enVoiceSel"); if(!sel)return;
+    var us=best.us,uk=best.uk;
+    sel.options[0].text="美式英文"+(us?"．"+nm(us):"（本裝置未提供）");
+    sel.options[1].text="英式英文"+(uk?"．"+nm(uk):"（本裝置未提供）");
+    sel.options[2].text="AI 錄音．Kokoro";
+    var tw=best.tw, h=document.querySelector("#zhVoiceHint");
+    if(h)h.textContent=tw?"中文："+nm(tw):"中文：系統預設";
+    sel.title="中文固定使用臺灣口音"+(tw?"（"+tw.name+"）":"");
+  }
+  function mount(){
+    if(document.querySelector("#enVoiceSel"))return;
+    var host=document.querySelector("header.top .brandline")||document.querySelector("header.top .headrow")||document.querySelector("header.top .brand");
+    if(!host)return;
+    var w=document.createElement("label"); w.className="vsel";
+    w.innerHTML='<span class="vsel-ic" aria-hidden="true">🔊</span><span class="vsel-t">英文</span>'+
+      '<select id="enVoiceSel" aria-label="英文語音">'+
+      '<option value="us">美式英文</option><option value="uk">英式英文</option><option value="ai">AI 錄音．Kokoro</option>'+
+      '</select><button type="button" class="vsel-hl" id="hlToggle" aria-pressed="'+HLON+'" title="朗讀時跟著標示正在唸的字" aria-label="跟讀亮高"><span aria-hidden="true">✨</span><span class="vsel-hl-t"> 跟讀亮高</span></button>'+
+      '<span class="vsel-zh" id="zhVoiceHint"></span>';
+    var bell=host.querySelector(".hd-bell");
+    if(bell)host.insertBefore(w,bell); else host.appendChild(w);
+    var sel=w.querySelector("select"); sel.value=MODE;
+    var tg=w.querySelector("#hlToggle");
+    tg.addEventListener("click",function(e){e.preventDefault();HLON=!HLON;tg.setAttribute("aria-pressed",String(HLON));
+      try{localStorage.setItem("station_hl",HLON?"1":"0");}catch(err){}if(!HLON)endHL();});
+    sel.addEventListener("change",function(){
+      MODE=sel.value; try{localStorage.setItem(MKEY,MODE);}catch(e){}
+      if(MODE==="ai")pack().catch(function(){});
+      S.cancel();
+      setTimeout(function(){var u=new SpeechSynthesisUtterance(SAMPLE);u.lang="en-US";u.rate=0.9;S.speak(u);},80);
+    });
+    label();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+  var css=document.createElement("style");
+  css.textContent=
+   ".vsel{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;color:var(--ink-soft,#69726D);white-space:nowrap;flex-wrap:wrap;justify-content:flex-end}"+
+   ".vsel-ic{font-size:13px}.vsel-t{font-weight:600;color:var(--ink,#3A403E)}"+
+   ".vsel select{font:inherit;font-size:12.5px;color:var(--ink,#3A403E);background:var(--card,#FFFDFA);border:1px solid var(--line,#E8E0D5);border-radius:999px;padding:5px 26px 5px 10px;max-width:190px;"+
+   "appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);"+
+   "background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}"+
+   ".vsel select:focus-visible{outline:3px solid rgba(37,111,92,.45);outline-offset:1px}"+
+   "::highlight(kk-sent){background-color:rgba(79,175,146,.17)}"+
+   "::highlight(kk-word){background-color:rgba(255,206,84,.72);color:#2B2F2D}"+
+   ".kk-cap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:85;width:min(680px,calc(100% - 24px));"+
+   "background:rgba(255,253,250,.97);border:1px solid var(--line,#E8E0D5);border-radius:16px;box-shadow:0 10px 30px rgba(40,44,48,.18);padding:12px 40px 12px 16px;"+
+   "transition:transform .28s ease,opacity .28s ease;opacity:0;pointer-events:none}"+
+   ".kk-cap.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}"+
+   ".kk-cap.above-tab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}"+
+   ".kk-cap-t{max-height:min(30vh,190px);overflow:auto;font-size:15.5px;line-height:1.95;color:var(--ink,#3A403E);overscroll-behavior:contain}"+
+   ".kk-cap-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--ink-soft,#69726D);font-size:14px;cursor:pointer}"+
+   ".kk-cap-x:hover{background:rgba(0,0,0,.05)}"+
+   "@media (prefers-reduced-motion:reduce){.kk-cap{transition:none}}"+
+   ".kk-reading{background:rgba(255,206,84,.32);border-radius:4px;box-shadow:0 0 0 3px rgba(255,206,84,.32)}"+
+   ".vsel-hl{font:inherit;font-size:11.5px;border:1px solid var(--line,#E8E0D5);background:var(--card,#FFFDFA);color:var(--ink-soft,#69726D);border-radius:999px;padding:4px 9px;cursor:pointer}"+
+   ".vsel-hl[aria-pressed=true]{background:#FFF1C9;border-color:#E9C66A;color:#6F561F;font-weight:600}"+
+   ".headrow .vsel-hl{display:none}"+
+   ".vsel-zh{flex-basis:100%;text-align:right;font-size:10.5px;opacity:.85}"+
+   "header.top .brandline,header.top .brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}"+
+   ".headrow .vsel{margin-left:auto;margin-right:6px}.headrow .vsel-t,.headrow .vsel-zh{display:none}.headrow .vsel select{max-width:132px}"+
+   "@media(max-width:520px){.vsel-hl-t{display:none}.vsel-t{display:none}.brandline .vsel,.brand .vsel{flex-basis:100%;justify-content:flex-start;margin-left:0}.brandline .vsel-zh,.brand .vsel-zh{flex-basis:auto;text-align:left}}";
+  (document.head||document.documentElement).appendChild(css);
+})();
+
+</script>
+<!-- KOKORO-END -->
 <script>
 const LINE_KEY="p4", LINE_ZH="長句子句線", LINE_EN="CLAUSE LINE";
 const POOL=[{"q":"___ cooked dinner tonight?","o":["Who","Whom","Whose"],"a":0,"e":"當主詞用 who。","ch":16,"chT":"疑問詞","from":"尋找神秘人物"},{"q":"當受詞時可以用哪些？","o":["只能用 who","只能用 whom","who 與 whom 都可以"],"a":2,"e":"whom 較正式。","ch":16,"chT":"疑問詞","from":"尋找神秘人物"},{"q":"Who cooked dinner? 這裡的 who 是？","o":["主詞","受詞","所有格"],"a":0,"e":"後面直接接動詞。","ch":16,"chT":"疑問詞","from":"尋找神秘人物"},{"q":"___ happened to you?","o":["What","Which","How"],"a":0,"e":"what 代替事物且沒有指定範圍。","ch":16,"chT":"疑問詞","from":"發生了什麼事"},{"q":"What makes you so happy? 這裡的 what 是？","o":["主詞","受詞","形容詞"],"a":0,"e":"後面直接接動詞 makes。","ch":16,"chT":"疑問詞","from":"發生了什麼事"},{"q":"What do you usually do? 這裡的 what 是？","o":["主詞","受詞","副詞"],"a":1,"e":"後面接助動詞與主詞。","ch":16,"chT":"疑問詞","from":"發生了什麼事"},{"q":"___ is faster, a lion or a horse?","o":["What","Which","Who"],"a":1,"e":"有指定範圍的選擇用 which。","ch":16,"chT":"疑問詞","from":"選擇與所有權"},{"q":"which 與 what 的差別是？","o":["which 有指定範圍","what 有指定範圍","兩者相同"],"a":0,"e":"what 沒有範圍限制。","ch":16,"chT":"疑問詞","from":"選擇與所有權"},{"q":"___ is this car?（這是誰的車）","o":["Who","Whom","Whose"],"a":2,"e":"問所有權用 whose。","ch":16,"chT":"疑問詞","from":"選擇與所有權"},{"q":"___ is it now?（現在幾點）","o":["What","What time","How"],"a":1,"e":"疑問形容詞後面要接名詞。","ch":16,"chT":"疑問詞","from":"具體的詢問"},{"q":"疑問形容詞 what 後面接什麼？","o":["動詞","名詞","形容詞"],"a":1,"e":"what ＋ 名詞。","ch":16,"chT":"疑問詞","from":"具體的詢問"},{"q":"What animal is your favorite? 這裡的 what 是？","o":["疑問代名詞","疑問形容詞","疑問副詞"],"a":1,"e":"後面接了名詞 animal。","ch":16,"chT":"疑問詞","from":"具體的詢問"},{"q":"___ can make the room look bigger?","o":["What color","Which color","Whose color"],"a":1,"e":"從幾種顏色裡選，用 which。","ch":16,"chT":"疑問詞","from":"限定的選擇與歸屬"},{"q":"___ can you borrow?（誰的車）","o":["Who car","Whose car","Whom car"],"a":1,"e":"whose ＋ 名詞。","ch":16,"chT":"疑問詞","from":"限定的選擇與歸屬"},{"q":"which ＋ 名詞與 what ＋ 名詞的差別是？","o":["which 有指定範圍","what 有指定範圍","兩者相同"],"a":0,"e":"which 是從已知選項中挑。","ch":16,"chT":"疑問詞","from":"限定的選擇與歸屬"},{"q":"___ did you arrive at the airport?","o":["When","Where","What"],"a":0,"e":"問時間用 when。","ch":16,"chT":"疑問詞","from":"時間與地點的探索"},{"q":"___ did you find your dog?","o":["When","Where","Which"],"a":1,"e":"問地點用 where。","ch":16,"chT":"疑問詞","from":"時間與地點的探索"},{"q":"疑問副詞後面接什麼？","o":["名詞","助動詞 ＋ 主詞","形容詞"],"a":1,"e":"When did you…？","ch":16,"chT":"疑問詞","from":"時間與地點的探索"},{"q":"___ did you get the book?（怎麼拿到的）","o":["How","Why","What"],"a":0,"e":"問方法用 how。","ch":16,"chT":"疑問詞","from":"方法與原因的探究"},{"q":"Why not stop to take a break? 的意思是？","o":["為什麼不停下來（責問）","不如休息一下吧（建議）","以上皆可"],"a":2,"e":"Why not 可問原因也可提建議。","ch":16,"chT":"疑問詞","from":"方法與原因的探究"},{"q":"Why not 後面接什麼？","o":["原形動詞","V-ing","名詞"],"a":0,"e":"Why not stop…？","ch":16,"chT":"疑問詞","from":"方法與原因的探究"},{"q":"___ people are there in your family?","o":["How many","How much","How old"],"a":0,"e":"people 可數，用 How many。","ch":16,"chT":"疑問詞","from":"數量與年紀的衡量"},{"q":"___ money can you make a month?","o":["How many","How much","How long"],"a":1,"e":"money 不可數，用 How much。","ch":16,"chT":"疑問詞","from":"數量與年紀的衡量"},{"q":"How many 與 How much 的判斷關鍵是？","o":["名詞可不可數","句子長短","時態"],"a":0,"e":"可數用 many、不可數用 much。","ch":16,"chT":"疑問詞","from":"數量與年紀的衡量"},{"q":"___ do you see a movie?（多久一次）","o":["How long","How often","How many"],"a":1,"e":"問頻率用 How often。","ch":16,"chT":"疑問詞","from":"頻率與時間長度"},{"q":"___ does it take you to walk home?","o":["How long","How often","How far"],"a":0,"e":"問花多久時間用 How long。","ch":16,"chT":"疑問詞","from":"頻率與時間長度"},{"q":"How tall 用來問什麼？","o":["身高或高度","頻率","距離"],"a":0,"e":"How tall are you?","ch":16,"chT":"疑問詞","from":"頻率與時間長度"},{"q":"___ going swimming now?（提議）","o":["How about","How come","How far"],"a":0,"e":"How about ＋ V-ing。","ch":16,"chT":"疑問詞","from":"距離、速度與提議"},{"q":"How come 與 why 的差別是？","o":["How come 後面不倒裝","How come 後面要倒裝","兩者完全相同"],"a":0,"e":"How come you didn't go…。","ch":16,"chT":"疑問詞","from":"距離、速度與提議"},{"q":"___ is it from your house to school?","o":["How long","How far","How fast"],"a":1,"e":"問距離用 How far。","ch":16,"chT":"疑問詞","from":"距離、速度與提議"},{"q":"Jack, as well as his sister, ___ their parents.","o":["help","helps","helping"],"a":1,"e":"重點在 Jack，動詞用單數。","ch":17,"chT":"連接詞","from":"我的朋友"},{"q":"He loves basketball, ___ he also enjoys swimming.","o":["and","but","or"],"a":1,"e":"語意轉折用 but。","ch":17,"chT":"連接詞","from":"我的朋友"},{"q":"as well as 的重點在哪一邊？","o":["前面那一個","後面那一個","兩邊一樣"],"a":0,"e":"A as well as B，重點在 A。","ch":17,"chT":"連接詞","from":"我的朋友"},{"q":"Not only ___ she pay attention in class…","o":["do","does","is"],"a":1,"e":"Not only 放句首時後面要倒裝。","ch":17,"chT":"連接詞","from":"努力的莉莉"},{"q":"not only 要跟哪個字成對？","o":["but also","and","or"],"a":0,"e":"not only… but also…。","ch":17,"chT":"連接詞","from":"努力的莉莉"},{"q":"She wants to be a doctor, ___ she studies hard.","o":["because","so","but"],"a":1,"e":"so 表示結果。","ch":17,"chT":"連接詞","from":"努力的莉莉"},{"q":"Alice wanted to eat ___ hot pot ___ pizza.（二選一）","o":["both / and","either / or","neither / nor"],"a":1,"e":"either… or… 表示二選一。","ch":17,"chT":"連接詞","from":"晚餐的選擇"},{"q":"both… and… 當主詞時動詞用？","o":["單數","複數","看第一個主詞"],"a":1,"e":"兩者都，視為複數。","ch":17,"chT":"連接詞","from":"晚餐的選擇"},{"q":"「兩者都不」怎麼說？","o":["both… and…","either… or…","neither… nor…"],"a":2,"e":"neither… nor…。","ch":17,"chT":"連接詞","from":"晚餐的選擇"},{"q":"___ she was cooking, my dad was reading.（正當…時）","o":["When","While","After"],"a":1,"e":"while 常搭配進行式。","ch":17,"chT":"連接詞","from":"忙碌的早晨"},{"q":"「一…就…」怎麼說？","o":["as long as","as soon as","as well as"],"a":1,"e":"as soon as。","ch":17,"chT":"連接詞","from":"忙碌的早晨"},{"q":"時間連接詞引導的是？","o":["對等子句","附屬子句","名詞片語"],"a":1,"e":"它們是附屬連接詞。","ch":17,"chT":"連接詞","from":"忙碌的早晨"},{"q":"___ his hard work, he can support his family.","o":["Because","Because of","So"],"a":1,"e":"後面是名詞片語，用 because of。","ch":17,"chT":"連接詞","from":"睡著的陳先生"},{"q":"He was so tired ___ he fell asleep.","o":["that","to","because"],"a":0,"e":"so… that… 的固定搭配。","ch":17,"chT":"連接詞","from":"睡著的陳先生"},{"q":"because 與 because of 的差別是？","o":["because 接子句、because of 接名詞","相反","兩者相同"],"a":0,"e":"看後面接什麼。","ch":17,"chT":"連接詞","from":"睡著的陳先生"},{"q":"___ you finish your homework, you can't play games.（除非）","o":["If","Unless","As long as"],"a":1,"e":"unless 等於 if not。","ch":17,"chT":"連接詞","from":"建議與鼓勵"},{"q":"unless 後面可以再加 not 嗎？","o":["可以","不可以，會變成雙重否定","看時態"],"a":1,"e":"unless 本身已帶否定。","ch":17,"chT":"連接詞","from":"建議與鼓勵"},{"q":"If you ___ hard, you will pass.","o":["will study","study","studied"],"a":1,"e":"條件子句用現在式代替未來式。","ch":17,"chT":"連接詞","from":"建議與鼓勵"},{"q":"「雖然下雨，但比賽繼續」正確的寫法是？","o":["Though it rained, but the match went on.","Though it rained, the match went on.","But though it rained, the match went on."],"a":1,"e":"though 與 but 不可同時使用。","ch":17,"chT":"連接詞","from":"永不放棄"},{"q":"We are not a strong team ___ a team with teamwork spirit.","o":["and","but","or"],"a":1,"e":"not A but B。","ch":17,"chT":"連接詞","from":"永不放棄"},{"q":"Not only ___ we fight for ourselves…","o":["do","does","are"],"a":0,"e":"Not only 放句首要倒裝。","ch":17,"chT":"連接詞","from":"永不放棄"},{"q":"My dog, as well as my parents, ___ waiting for me.","o":["were","was","are"],"a":1,"e":"重點在 My dog，動詞用單數。","ch":17,"chT":"連接詞","from":"週末"},{"q":"We were not only tired ___ hungry.","o":["and","but also","or"],"a":1,"e":"not only… but also…。","ch":17,"chT":"連接詞","from":"週末"},{"q":"before going home 的 before 是？","o":["連接詞","介系詞","副詞"],"a":1,"e":"後面接 V-ing 時是介系詞。","ch":17,"chT":"連接詞","from":"週末"},{"q":"Neither her parents nor her teachers ___ decide for her.","o":["can","cans","is"],"a":0,"e":"動詞跟著最靠近的 teachers。","ch":17,"chT":"連接詞","from":"重要的決定"},{"q":"She chose to study ___ history ___ economics.（不是…而是…）","o":["either / or","not / but","both / and"],"a":1,"e":"not A but B。","ch":17,"chT":"連接詞","from":"重要的決定"},{"q":"neither… nor… 當主詞時，動詞跟著誰？","o":["第一個主詞","最靠近的那個主詞","一律用複數"],"a":1,"e":"就近原則。","ch":17,"chT":"連接詞","from":"重要的決定"},{"q":"Both our team and our opponents ___ good.","o":["was","were","is"],"a":1,"e":"both… and… 當主詞用複數。","ch":17,"chT":"連接詞","from":"團隊合作"},{"q":"The game was so intense ___ the score was even.","o":["that","to","because"],"a":0,"e":"so… that… 的固定搭配。","ch":17,"chT":"連接詞","from":"團隊合作"},{"q":"___ the final whistle blew, our team celebrated.（一…就…）","o":["As long as","As soon as","As well as"],"a":1,"e":"as soon as。","ch":17,"chT":"連接詞","from":"團隊合作"},{"q":"I have a good friend ___ animals very much.","o":["who loves","whom loves","which loves"],"a":0,"e":"先行詞是人且當主詞，用 who。","ch":18,"chT":"關係代名詞","from":"主格關係代名詞"},{"q":"She has a cute dog ___ extremely fast.","o":["who runs","which runs","whose runs"],"a":1,"e":"先行詞是動物，用 which。","ch":18,"chT":"關係代名詞","from":"主格關係代名詞"},{"q":"主格關代後面的動詞跟著誰變化？","o":["先行詞","主要子句的主詞","一律用複數"],"a":0,"e":"The boy who sits…。","ch":18,"chT":"關係代名詞","from":"主格關係代名詞"},{"q":"The man ___ we met at the station is a writer.","o":["who","whom","以上皆可"],"a":2,"e":"受格可用 whom、who 或 that，也可省略。","ch":18,"chT":"關係代名詞","from":"受格關係代名詞的省略"},{"q":"什麼情況下關代可以省略？","o":["當主格時","當受格時","任何時候"],"a":1,"e":"受格才可以省略。","ch":18,"chT":"關係代名詞","from":"受格關係代名詞的省略"},{"q":"怎麼判斷是主格還是受格？","o":["看關代後面接什麼","看先行詞是人還是物","看句子長度"],"a":0,"e":"接動詞是主格，接主詞＋動詞是受格。","ch":18,"chT":"關係代名詞","from":"受格關係代名詞的省略"},{"q":"I know a little girl ___ father is a doctor.","o":["who","whom","whose"],"a":2,"e":"表示「她的爸爸」用所有格。","ch":18,"chT":"關係代名詞","from":"所有格關係代名詞"},{"q":"whose 後面直接接什麼？","o":["動詞","名詞","形容詞"],"a":1,"e":"whose ＋ 名詞。","ch":18,"chT":"關係代名詞","from":"所有格關係代名詞"},{"q":"whose 可以用於事物嗎？","o":["可以","不可以，只能用於人","只能用於動物"],"a":0,"e":"the house whose roof…。","ch":18,"chT":"關係代名詞","from":"所有格關係代名詞"},{"q":"___ you told me this morning is very important.","o":["What","Which","That"],"a":0,"e":"what 本身包含先行詞。","ch":18,"chT":"關係代名詞","from":"複合關係代名詞 what"},{"q":"what 相當於下列哪一個？","o":["the thing which","the person who","the place where"],"a":0,"e":"複合關係代名詞。","ch":18,"chT":"關係代名詞","from":"複合關係代名詞 what"},{"q":"what 前面可以再加名詞嗎？","o":["可以","不可以，它已含先行詞","要看句意"],"a":1,"e":"不可寫成 the thing what。","ch":18,"chT":"關係代名詞","from":"複合關係代名詞 what"},{"q":"This is the park ___ we usually play baseball.","o":["which","where","that"],"a":1,"e":"先行詞是地方，用 where。","ch":18,"chT":"關係代名詞","from":"關係副詞"},{"q":"I remember the day ___ we graduated.","o":["where","when","why"],"a":1,"e":"先行詞是時間，用 when。","ch":18,"chT":"關係代名詞","from":"關係副詞"},{"q":"關係副詞後面接的句子有什麼特徵？","o":["缺主詞","缺受詞","結構完整"],"a":2,"e":"這是與關係代名詞最大的差別。","ch":18,"chT":"關係代名詞","from":"關係副詞"},{"q":"He is the only person ___ can solve this problem.","o":["who","which","that"],"a":2,"e":"the only 之後必須用 that。","ch":18,"chT":"關係代名詞","from":"限定必用 that（特定修飾語）"},{"q":"下列哪一種情況必須用 that？","o":["先行詞前有最高級","先行詞是人","有逗號分隔"],"a":0,"e":"最高級、序數、the only 都是。","ch":18,"chT":"關係代名詞","from":"限定必用 that（特定修飾語）"},{"q":"She was the first student ___ arrived today.","o":["who","that","whose"],"a":1,"e":"序數之後必須用 that。","ch":18,"chT":"關係代名詞","from":"限定必用 that（特定修飾語）"},{"q":"the little boy and his dog ___ are running happily","o":["who","which","that"],"a":2,"e":"人與動物並列，必須用 that。","ch":18,"chT":"關係代名詞","from":"限定必用 that（人與動物）"},{"q":"為什麼這種情況只能用 that？","o":["who 只指人、which 只指物","that 比較短","習慣用法"],"a":0,"e":"只有 that 兩者都能指。","ch":18,"chT":"關係代名詞","from":"限定必用 that（人與動物）"},{"q":"The old man and his bicycle ___ we saw yesterday…","o":["whom","that","which"],"a":1,"e":"人與事物並列用 that。","ch":18,"chT":"關係代名詞","from":"限定必用 that（人與動物）"},{"q":"The hotel ___ they stayed last night caught fire.","o":["in that","in which","that in"],"a":1,"e":"介系詞後面不可接 that。","ch":18,"chT":"關係代名詞","from":"介系詞與關係代名詞"},{"q":"The young gentleman to ___ you are talking…","o":["who","whom","that"],"a":1,"e":"介系詞後面接人要用 whom。","ch":18,"chT":"關係代名詞","from":"介系詞與關係代名詞"},{"q":"介系詞放在關代前面時，不可以用哪些？","o":["that 與 who","which 與 whom","whose"],"a":0,"e":"只能用 which 或 whom。","ch":18,"chT":"關係代名詞","from":"介系詞與關係代名詞"},{"q":"Paris, ___ is the capital of France, is known as the city of love.","o":["that","which","where"],"a":1,"e":"非限定用法不可用 that。","ch":18,"chT":"關係代名詞","from":"非限定用法"},{"q":"非限定用法的特徵是？","o":["用逗號分隔","一定用 that","不能省略"],"a":0,"e":"逗號隔開的補充說明。","ch":18,"chT":"關係代名詞","from":"非限定用法"},{"q":"為什麼 Paris 後面要用非限定用法？","o":["因為它獨一無二","因為它是外國地名","因為句子太長"],"a":0,"e":"不需要再加以限定。","ch":18,"chT":"關係代名詞","from":"非限定用法"},{"q":"The black coffee ___ they serve there is delicious.","o":["who","which","whose"],"a":1,"e":"先行詞是事物且當受詞。","ch":18,"chT":"關係代名詞","from":"綜合應用"},{"q":"…is the best ___ I have ever tasted.","o":["which","that","what"],"a":1,"e":"最高級之後必須用 that。","ch":18,"chT":"關係代名詞","from":"綜合應用"},{"q":"My friend, ___ is always very generous, paid for the meal.","o":["that","who","which"],"a":1,"e":"非限定用法不可用 that。","ch":18,"chT":"關係代名詞","from":"綜合應用"},{"q":"If the weather ___ fine, we will go swimming.","o":["will be","is","were"],"a":1,"e":"附屬子句用現在式代替未來式。","ch":20,"chT":"假設語氣","from":"對未來的假設"},{"q":"if a typhoon ___ come this weekend…（萬一）","o":["should","would","will"],"a":0,"e":"should 表示萬一的推測。","ch":20,"chT":"假設語氣","from":"對未來的假設"},{"q":"真實條件句的主要子句用什麼？","o":["will ＋ 原形","would have ＋ p.p.","had ＋ p.p."],"a":0,"e":"未來可能發生的事。","ch":20,"chT":"假設語氣","from":"對未來的假設"},{"q":"If I ___ get two million dollars tomorrow…","o":["was to","were to","am to"],"a":1,"e":"were to 一律用 were。","ch":20,"chT":"假設語氣","from":"極端的推測"},{"q":"were to 表達什麼語氣？","o":["很可能發生","極不可能發生","已經發生"],"a":1,"e":"與未來事實相反的極端推測。","ch":20,"chT":"假設語氣","from":"極端的推測"},{"q":"搭配 were to 的主要子句用？","o":["will ＋ 原形","would ＋ 原形","would have ＋ p.p."],"a":1,"e":"would／could／might ＋ 原形。","ch":20,"chT":"假設語氣","from":"極端的推測"},{"q":"If I ___ enough time, I would make some coffee.","o":["have","had","would have"],"a":1,"e":"與現在相反，附屬子句用過去式。","ch":20,"chT":"假設語氣","from":"與現在事實相反"},{"q":"「如果我現在很有錢」的倒裝寫法是？","o":["Was I rich now","Were I rich now","If were I rich now"],"a":1,"e":"省略 if 並把 were 移到句首。","ch":20,"chT":"假設語氣","from":"與現在事實相反"},{"q":"與現在事實相反時，主要子句用？","o":["will ＋ 原形","would ＋ 原形","would have ＋ p.p."],"a":1,"e":"would／could／might ＋ 原形。","ch":20,"chT":"假設語氣","from":"與現在事實相反"},{"q":"If I ___ hard, I would have passed the test.","o":["studied","had studied","would study"],"a":1,"e":"與過去相反用過去完成式。","ch":20,"chT":"假設語氣","from":"與過去事實相反"},{"q":"「如果我當時早點起床」的倒裝寫法是？","o":["Did I wake up earlier","Had I woken up earlier","Were I woken up earlier"],"a":1,"e":"把 Had 移到句首。","ch":20,"chT":"假設語氣","from":"與過去事實相反"},{"q":"與過去事實相反時，主要子句用？","o":["would ＋ 原形","would have ＋ p.p.","will have ＋ p.p."],"a":1,"e":"多了一個 have ＋ 過去分詞。","ch":20,"chT":"假設語氣","from":"與過去事實相反"},{"q":"If I had tried my best then, I ___ a millionaire now.","o":["would have been","would be","will be"],"a":1,"e":"結果在現在，不加 have。","ch":20,"chT":"假設語氣","from":"混合假設"},{"q":"混合假設的判斷關鍵是？","o":["條件與結果的時間不同","句子很長","有 if"],"a":0,"e":"過去的條件、現在的結果。","ch":20,"chT":"假設語氣","from":"混合假設"},{"q":"混合假設的附屬子句用？","o":["過去式","過去完成式","現在式"],"a":1,"e":"條件發生在過去。","ch":20,"chT":"假設語氣","from":"混合假設"},{"q":"I wish it ___ raining all day.（現在的願望）","o":["isn't","weren't","hadn't been"],"a":1,"e":"與現在相反用過去式，be 用 were。","ch":20,"chT":"假設語氣","from":"wish 的假設語氣"},{"q":"I wish I ___ harder in high school.（過去的遺憾）","o":["studied","had studied","would study"],"a":1,"e":"對過去的遺憾用 had ＋ p.p.。","ch":20,"chT":"假設語氣","from":"wish 的假設語氣"},{"q":"wish 後面的 be 動詞用？","o":["was","were","is"],"a":1,"e":"不分主詞一律用 were。","ch":20,"chT":"假設語氣","from":"wish 的假設語氣"},{"q":"He talks as if he ___ the boss of this company.","o":["is","was","were"],"a":2,"e":"與現在事實相反，be 動詞用 were。","ch":20,"chT":"假設語氣","from":"as if 的假設語氣"},{"q":"She looked as if she ___ a ghost.","o":["saw","had seen","sees"],"a":1,"e":"動作發生在主要子句之前。","ch":20,"chT":"假設語氣","from":"as if 的假設語氣"},{"q":"as if 表示什麼？","o":["因為","彷彿、好像","除非"],"a":1,"e":"as though 同義。","ch":20,"chT":"假設語氣","from":"as if 的假設語氣"},{"q":"The doctor insisted that he ___ a rest.","o":["takes","take","took"],"a":1,"e":"(should) ＋ 原形動詞，should 可省略。","ch":20,"chT":"假設語氣","from":"that 子句的假設語氣"},{"q":"It is vital that he ___ to work tomorrow.（不要去）","o":["not go","doesn't go","not goes"],"a":0,"e":"否定只要在原形前加 not。","ch":20,"chT":"假設語氣","from":"that 子句的假設語氣"},{"q":"哪些字後面的 that 子句要用原形動詞？","o":["表示命令要求建議的字","表示時間的字","表示地點的字"],"a":0,"e":"insist、suggest、demand、vital、necessary。","ch":20,"chT":"假設語氣","from":"that 子句的假設語氣"},{"q":"If only Nina still ___ me.（現在的願望）","o":["loves","loved","had loved"],"a":1,"e":"與現在相反用過去式。","ch":20,"chT":"假設語氣","from":"If only 的假設語氣"},{"q":"If only I ___ more carefully at that time.","o":["drove","had driven","would drive"],"a":1,"e":"對過去的遺憾用過去完成式。","ch":20,"chT":"假設語氣","from":"If only 的假設語氣"},{"q":"If only 與 wish 的差別是？","o":["If only 語氣更強烈","wish 語氣更強烈","兩者完全相同"],"a":0,"e":"用法相同，語氣不同。","ch":20,"chT":"假設語氣","from":"If only 的假設語氣"},{"q":"You had better ___ an umbrella with you.","o":["bring","to bring","bringing"],"a":0,"e":"had better ＋ 原形動詞。","ch":20,"chT":"假設語氣","from":"had better 與 would rather"},{"q":"I would rather stay home ___ go to the party.","o":["that","than","then"],"a":1,"e":"would rather A than B。","ch":20,"chT":"假設語氣","from":"had better 與 would rather"},{"q":"had better 與 would rather 後面接？","o":["原形動詞","to ＋ 原形","V-ing"],"a":0,"e":"兩者都視為助動詞。","ch":20,"chT":"假設語氣","from":"had better 與 would rather"},{"q":"「公車來了」怎麼說？","o":["Here the bus comes.","Here comes the bus.","Here is come the bus."],"a":1,"e":"主詞是名詞要倒裝。","ch":15,"chT":"倒裝句型","from":"期待已久的公車"},{"q":"「那就是了」怎麼說？","o":["There is it.","There it is.","There it."],"a":1,"e":"主詞是代名詞不倒裝。","ch":15,"chT":"倒裝句型","from":"期待已久的公車"},{"q":"Here／There 倒裝的判斷關鍵是？","o":["主詞是名詞還是代名詞","動詞的時態","句子長度"],"a":0,"e":"代名詞主詞一律不倒裝。","ch":15,"chT":"倒裝句型","from":"期待已久的公車"},{"q":"David is a student, ___?","o":["is he","isn't he","doesn't he"],"a":1,"e":"前句肯定，附加問句用否定。","ch":15,"chT":"倒裝句型","from":"確認事實"},{"q":"He studies hard every day, ___?","o":["isn't he","doesn't he","does he"],"a":1,"e":"一般動詞要借助 does。","ch":15,"chT":"倒裝句型","from":"確認事實"},{"q":"附加問句的基本原則是？","o":["陰陽調和","前後一致","可以任意選"],"a":0,"e":"肯定配否定，否定配肯定。","ch":15,"chT":"倒裝句型","from":"確認事實"},{"q":"Tom seldom goes to see a doctor, ___?","o":["doesn't he","does he","is he"],"a":1,"e":"seldom 帶否定意味，附加問句用肯定。","ch":15,"chT":"倒裝句型","from":"隱藏的否定"},{"q":"He has never been to a hospital, ___?","o":["hasn't he","has he","does he"],"a":1,"e":"never 帶否定，且要跟著用 has。","ch":15,"chT":"倒裝句型","from":"隱藏的否定"},{"q":"下列何者帶有否定意味？","o":["often","seldom","always"],"a":1,"e":"seldom、never、hardly、little、few。","ch":15,"chT":"倒裝句型","from":"隱藏的否定"},{"q":"Joe is too tired to do anything, ___?","o":["is he","isn't he","doesn't he"],"a":1,"e":"結構上是肯定句，用否定附加問句。","ch":15,"chT":"倒裝句型","from":"疲憊的下午"},{"q":"too… to… 算不算否定字眼？","o":["算，要用肯定附加問句","不算，結構上是肯定","要看主詞"],"a":1,"e":"判斷附加問句看結構，不看語意。","ch":15,"chT":"倒裝句型","from":"疲憊的下午"},{"q":"seldom 與 too…to 的差別是？","o":["seldom 是否定字眼，too…to 不是","兩者都是否定字眼","兩者都不是"],"a":0,"e":"seldom 直接影響附加問句。","ch":15,"chT":"倒裝句型","from":"疲憊的下午"},{"q":"You are a student. ___（我也是）","o":["So am I.","So I am.","Also am I."],"a":0,"e":"So ＋ be 動詞 ＋ 主詞。","ch":15,"chT":"倒裝句型","from":"志同道合"},{"q":"Mary is busy, and ___（Tom 也是）","o":["so Tom is","so is Tom","so does Tom"],"a":1,"e":"倒裝結構，be 動詞在前。","ch":15,"chT":"倒裝句型","from":"志同道合"},{"q":"So I am. 與 So am I. 的差別是？","o":["So am I 才是「我也是」","兩者相同","So I am 才是「我也是」"],"a":0,"e":"倒裝才表示附和。","ch":15,"chT":"倒裝句型","from":"志同道合"},{"q":"I am not interested in movies. ___（我父母也是）","o":["Neither are my parents.","Neither my parents are.","So are my parents."],"a":0,"e":"否定附和用 Neither ＋ 倒裝。","ch":15,"chT":"倒裝句型","from":"同病相憐"},{"q":"Neither 後面的動詞要不要再加 not？","o":["要","不要，Neither 已帶否定","看時態"],"a":1,"e":"不可以雙重否定。","ch":15,"chT":"倒裝句型","from":"同病相憐"},{"q":"肯定附和與否定附和分別用？","o":["So 與 Neither","Neither 與 So","都用 So"],"a":0,"e":"So 配肯定、Neither 配否定。","ch":15,"chT":"倒裝句型","from":"同病相憐"},{"q":"Can you tell me ___?","o":["what will the man do","what the man will do","what does the man do"],"a":1,"e":"間接問句用直述句語序。","ch":15,"chT":"倒裝句型","from":"尋求真相"},{"q":"間接問句的語序是？","o":["疑問詞 ＋ 助動詞 ＋ 主詞","疑問詞 ＋ 主詞 ＋ 動詞","主詞 ＋ 疑問詞 ＋ 動詞"],"a":1,"e":"不再倒裝。","ch":15,"chT":"倒裝句型","from":"尋求真相"},{"q":"I'd like to know ___.","o":["what happened to the man","what did happen to the man","what happen to the man"],"a":0,"e":"what 是主詞，維持疑問詞 ＋ 動詞。","ch":15,"chT":"倒裝句型","from":"尋求真相"},{"q":"I have no idea ___.","o":["who did take the book","who took the book","who the book took"],"a":1,"e":"who 本身是主詞，語序不變。","ch":15,"chT":"倒裝句型","from":"遺失的書本"},{"q":"疑問詞當主詞時，間接問句的語序是？","o":["疑問詞 ＋ 動詞","疑問詞 ＋ 主詞 ＋ 動詞","疑問詞 ＋ 助動詞"],"a":0,"e":"不必再補一個主詞。","ch":15,"chT":"倒裝句型","from":"遺失的書本"},{"q":"下列何者正確？","o":["I don't know who is he.","I don't know who he is.","以上皆正確"],"a":1,"e":"who 不是主詞時要用「疑問詞 ＋ 主詞 ＋ 動詞」。","ch":15,"chT":"倒裝句型","from":"遺失的書本"},{"q":"「你認為他是誰？」怎麼說？","o":["Do you think who he is?","Who do you think he is?","Who you think he is?"],"a":1,"e":"思考動詞要把疑問詞移到句首。","ch":15,"chT":"倒裝句型","from":"猜猜看"},{"q":"哪些動詞會讓疑問詞移到句首？","o":["think · expect · believe · guess","know · tell · ask","see · hear · watch"],"a":0,"e":"表示認為或猜測的動詞。","ch":15,"chT":"倒裝句型","from":"猜猜看"},{"q":"Do you know who he is? 為什麼疑問詞不移到句首？","o":["因為 know 不是思考猜測的動詞","因為句子太短","因為有 who"],"a":0,"e":"know 只需回答 yes 或 no。","ch":15,"chT":"倒裝句型","from":"猜猜看"},{"q":"「桌上有兩顆蘋果」怎麼說？","o":["On the desk is two apples.","On the desk are two apples.","On the desk two apples are."],"a":1,"e":"主詞是 two apples，用 are。","ch":15,"chT":"倒裝句型","from":"雜亂的環境"},{"q":"地方副詞倒裝的結構是？","o":["地方副詞 ＋ be 動詞 ＋ 主詞","地方副詞 ＋ 主詞 ＋ be 動詞","主詞 ＋ 地方副詞 ＋ be 動詞"],"a":0,"e":"be 動詞在主詞前面。","ch":15,"chT":"倒裝句型","from":"雜亂的環境"},{"q":"Everywhere in the river ___ trash.","o":["are","is","were"],"a":1,"e":"trash 不可數，用單數。","ch":15,"chT":"倒裝句型","from":"雜亂的環境"},{"q":"「安靜！」怎麼說？","o":["Are quiet!","Be quiet!","Is quiet!"],"a":1,"e":"祈使句的 be 動詞用原形 Be。","ch":19,"chT":"其他重要句型文法","from":"祈使句的應用"},{"q":"「上課時不要說話」怎麼說？","o":["Not talk","Don't talk","Doesn't talk"],"a":1,"e":"否定祈使句用 Don't ＋ 原形。","ch":19,"chT":"其他重要句型文法","from":"祈使句的應用"},{"q":"祈使句省略了什麼？","o":["主詞 you","動詞","受詞"],"a":0,"e":"對話的對象就是你。","ch":19,"chT":"其他重要句型文法","from":"祈使句的應用"},{"q":"Close the door ___ you won't catch a cold.","o":["and","or","but"],"a":0,"e":"and 表示「這樣做就會…」。","ch":19,"chT":"其他重要句型文法","from":"祈使句搭配連接詞"},{"q":"「快一點，否則你會遲到」用哪個連接詞？","o":["and","or","so"],"a":1,"e":"or 表示否則。","ch":19,"chT":"其他重要句型文法","from":"祈使句搭配連接詞"},{"q":"祈使句 ＋ and 的結構表示什麼？","o":["條件與結果","轉折","原因"],"a":0,"e":"等於 If you…, you will…。","ch":19,"chT":"其他重要句型文法","from":"祈使句搭配連接詞"},{"q":"___ so many people at the night market today.","o":["There is","There are","There have"],"a":1,"e":"people 是複數，用 are。","ch":19,"chT":"其他重要句型文法","from":"There is / There are"},{"q":"There ___ an old woman crying near the entrance.（昨天）","o":["was","were","is"],"a":0,"e":"單數主詞且時間是過去。","ch":19,"chT":"其他重要句型文法","from":"There is / There are"},{"q":"there is／are 的動詞跟著誰變化？","o":["there","後面的真正主詞","說話的人"],"a":1,"e":"there 只是形式主詞。","ch":19,"chT":"其他重要句型文法","from":"There is / There are"},{"q":"___ a typhoon tomorrow.（明天將會有）","o":["There is","There will be","There has been"],"a":1,"e":"未來式用 There will be。","ch":19,"chT":"其他重要句型文法","from":"未來式與現在完成式"},{"q":"Recently, there ___ too much noise outside.","o":["has been","have been","is"],"a":0,"e":"noise 不可數，用 has been。","ch":19,"chT":"其他重要句型文法","from":"未來式與現在完成式"},{"q":"There will be 後面的 be 為什麼是原形？","o":["因為 will 後面接原形","因為主詞是單數","因為是被動"],"a":0,"e":"助動詞後面一律接原形。","ch":19,"chT":"其他重要句型文法","from":"未來式與現在完成式"},{"q":"「這個地方真棒啊！」怎麼說？","o":["How a wonderful place this is!","What a wonderful place this is!","What wonderful place this is!"],"a":1,"e":"後面有名詞 place，用 What。","ch":19,"chT":"其他重要句型文法","from":"感嘆句的表達"},{"q":"「這些樹好高啊！」怎麼說？","o":["What tall the trees are!","How tall the trees are!","How tall are the trees!"],"a":1,"e":"後面只有形容詞，用 How，且不倒裝。","ch":19,"chT":"其他重要句型文法","from":"感嘆句的表達"},{"q":"What 與 How 感嘆句的差別是？","o":["What 後面有名詞","How 後面有名詞","兩者相同"],"a":0,"e":"看重點是名詞還是形容詞。","ch":19,"chT":"其他重要句型文法","from":"感嘆句的表達"},{"q":"當受詞的 that 可以省略嗎？","o":["可以","不可以","要看時態"],"a":0,"e":"I believe (that) he will quit.。","ch":19,"chT":"其他重要句型文法","from":"that 子句當受詞"},{"q":"The doctors tell us ___ smoking damages our lungs.","o":["that","what","which"],"a":0,"e":"引導完整直述句用 that。","ch":19,"chT":"其他重要句型文法","from":"that 子句當受詞"},{"q":"that 子句在這裡扮演什麼角色？","o":["主詞","受詞","形容詞"],"a":1,"e":"及物動詞後面的受詞。","ch":19,"chT":"其他重要句型文法","from":"that 子句當受詞"},{"q":"當主詞的 that 可以省略嗎？","o":["可以","不可以","要看長度"],"a":1,"e":"當主詞時 that 一定要留著。","ch":19,"chT":"其他重要句型文法","from":"真主詞與虛主詞"},{"q":"主詞太長時可以怎麼處理？","o":["用虛主詞 it 代替","刪掉主詞","改成問句"],"a":0,"e":"It is… that…。","ch":19,"chT":"其他重要句型文法","from":"真主詞與虛主詞"},{"q":"___ smoking does you bad is true.","o":["That","What","It"],"a":0,"e":"that 子句當主詞。","ch":19,"chT":"其他重要句型文法","from":"真主詞與虛主詞"},{"q":"She was so surprised ___ she met an old friend.","o":["that","what","which"],"a":0,"e":"說明驚訝的原因。","ch":19,"chT":"其他重要句型文法","from":"修飾情緒形容詞"},{"q":"情緒形容詞後面的 that 可以省略嗎？","o":["可以，口語中常省略","不可以","只有 happy 可以"],"a":0,"e":"與當受詞時一樣。","ch":19,"chT":"其他重要句型文法","from":"修飾情緒形容詞"},{"q":"下列何者可以接 that 子句說明原因？","o":["surprised","tall","blue"],"a":0,"e":"表示情緒的形容詞。","ch":19,"chT":"其他重要句型文法","from":"修飾情緒形容詞"},{"q":"I don't know ___ it will rain tomorrow.","o":["whether","if","以上皆可"],"a":2,"e":"當受詞時兩者皆可。","ch":19,"chT":"其他重要句型文法","from":"whether 與 if"},{"q":"___ it is true or not is none of your business.","o":["Whether","If","That"],"a":0,"e":"當主詞時只能用 whether。","ch":19,"chT":"其他重要句型文法","from":"whether 與 if"},{"q":"whether 與 if 的差別是？","o":["whether 可以當主詞","if 可以當主詞","兩者完全相同"],"a":0,"e":"if 只能當受詞。","ch":19,"chT":"其他重要句型文法","from":"whether 與 if"},{"q":"___ surprised me a lot.（湯姆做的事）","o":["What Tom did","What did Tom do","That Tom did"],"a":0,"e":"名詞子句當主詞，用直述句語序。","ch":19,"chT":"其他重要句型文法","from":"Wh- 名詞子句"},{"q":"Don't tell me ___.","o":["what should I do","what I should do","what do I should"],"a":1,"e":"間接問句不倒裝。","ch":19,"chT":"其他重要句型文法","from":"Wh- 名詞子句"},{"q":"Wh- 名詞子句的語序是？","o":["疑問詞 ＋ 助動詞 ＋ 主詞","疑問詞 ＋ 主詞 ＋ 動詞","主詞 ＋ 疑問詞"],"a":1,"e":"與直述句相同。","ch":19,"chT":"其他重要句型文法","from":"Wh- 名詞子句"}];

@@ -4033,6 +4033,59 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   .opt{border-width:1.5px}
 }
 /* ===OPT3-END=== */
+/* ===OPT4-START=== */
+/* ═══ 優化層 IV　版面整理 ═══ */
+/* 被當成按鈕用的連結：不再出現預設藍色底線 */
+a.btn,a.stop{text-decoration:none}
+a.btn:not(.solid){color:var(--ink)}
+a.stop{color:inherit}
+/* 路線總複習頁：頁首與內文對齊，不再貼著視窗邊緣 */
+header.top:not(:has(> .wrap)){padding:10px max(16px,calc((100% - 928px) / 2)) 0}
+header.top:not(:has(> .wrap)) > nav{padding-bottom:10px}
+header.top .back{color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;background:var(--card)}
+/* 手機不再出現左右捲動 */
+main.wrap,.view{min-width:0}
+header.top nav.tabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs > .pill{flex:0 0 auto}
+.track{max-width:100%}
+/* 語音選單：收成一行 */
+.vsel{gap:6px}
+.vsel select{padding:4px 24px 4px 10px;font-size:12px;max-width:170px;background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%}
+.vsel-zh{display:none}
+@media(max-width:520px){
+  .headrow .vsel select{max-width:118px}
+}
+/* 站長廣播看板：字級與留白收斂，少占三分之一畫面 */
+.pa-zh{font-size:15px;line-height:1.75;margin-top:8px;margin-bottom:4px}
+.pa-en{font-size:12px;line-height:1.6}
+/* 英文先收成兩行，點「英文全文」或播放英文時展開 */
+.pa:not(.en-open) .pa-en{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:3.2em;padding-bottom:0;margin-bottom:0}
+.pa-more{display:block;margin:2px 0 10px auto;background:none;border:0;color:#8FD2FF;font:inherit;font-size:11.5px;letter-spacing:.06em;cursor:pointer;padding:4px 14px}
+.pa.en-open .pa-more{opacity:.7}
+@media(max-width:520px){.pa-zh{font-size:14.5px}.pa-en{font-size:11.5px}}
+/* 沿途風景：本篇沒有出現的軌道收成小標籤 */
+.rails{display:flex;flex-wrap:wrap;gap:8px}
+.rails > .rail{flex:1 1 100%;min-width:0}
+.rails > .rail:has(> .rail-empty){flex:0 1 auto;padding:5px 12px;min-height:0;opacity:.62}
+.rails > .rail:has(> .rail-empty) .rail-label{display:inline-flex;gap:6px;align-items:baseline;font-size:11px;letter-spacing:.04em;border:0;padding:0;margin:0;min-width:0}
+
+.rails > .rail:has(> .rail-empty) .rail-empty{font-size:11px;margin-left:6px}
+/* 嗶嗶站長浮動鈕：手機上往右收，少擋內文 */
+@media(max-width:600px){#bibi{right:-12px;opacity:.96}}
+/* 首頁底部分頁列：寬螢幕不再散到兩端 */
+@media(min-width:900px){.tabbar{padding-inline:max(12px,calc((100% - 720px) / 2))}}
+@media(min-width:900px){.pa:not(.en-open) .pa-en{display:block;-webkit-line-clamp:unset;max-height:none}.pa-more{display:none}}
+/* 失物招領處的嗶嗶站長：臉改用 CSS 畫，各裝置比例一致（原本用 ◕‿◕ 字元，iPhone 會撐破螢幕） */
+.k-screen{width:40px;height:26px;left:9px;top:22px;overflow:hidden}
+.k-screen > i{position:absolute;display:block}
+.k-eye{top:8px;width:5px;height:5px;border-radius:50%;background:#8FD2FF;box-shadow:0 0 5px rgba(120,200,255,.85)}
+.k-eye.l{left:9px}.k-eye.r{right:9px}
+.k-mouth{left:50%;top:17px;width:8px;height:3px;margin-left:-4px;border:1.5px solid #8FD2FF;border-top:0;border-radius:0 0 5px 5px;box-shadow:0 2px 4px -1px rgba(120,200,255,.6)}
+.k-lens{top:5px;width:13px;height:9px;border:1.5px solid #D9B25E;border-top-width:0;border-radius:0 0 7px 7px}
+.k-lens.l{left:5px}.k-lens.r{right:5px}
+.k-bridge{left:50%;top:5px;width:4px;height:1.5px;margin-left:-2px;background:#D9B25E}
+/* ===OPT4-END=== */
 </style>
 </head>
 <body>
@@ -4307,11 +4360,464 @@ h3{font-size:clamp(14.5px,3.2vw,16px);line-height:1.5;text-wrap:balance}
   </button>
 </div>
 
-<p class="footline">溯源，塑局<span class="build-ver">v2026.10.03　App</span></p>
+<p class="footline">溯源，塑局<span class="build-ver">v2026.12.02b　App</span></p>
 </main>
 
 <div class="toast" id="toast"></div>
 
+<!-- KOKORO-START -->
+<script>
+/* ═══ 語音層 ═══
+   全站的朗讀都經過這一層：
+   ・中文：一律用這台裝置上最接近真人的臺灣口音語音（zh-TW）
+   ・英文：由頁首「🔊 英文」下拉選單決定——
+       美式英文／英式英文：挑這台裝置上最接近真人的瀏覽器語音
+       AI 錄音：播放事先用 Kokoro 錄好的音檔（缺句時自動改回美式瀏覽器語音）
+   原本各引擎的 onstart／onend 佇列、暫停、取消、語速都照常運作。 */
+(function(){
+  var S=window.speechSynthesis;
+  if(!S||window.__kkOn)return; window.__kkOn=1;
+  /* 句子切分＋雜湊：離線產生音檔與網頁執行期共用同一套規則 */
+function kkNorm(t){return String(t||"").replace(/<[^>]+>/g,"").replace(/\*\*/g,"").replace(/[\s ]+/g," ").trim();}
+function kkSplit(t,lang){
+  t=kkNorm(t); if(!t)return [];
+  let parts;
+  if(/^zh/i.test(lang)){
+    parts=t.split(/(?<=[。！？!?；…])\s*/);
+  }else{
+    parts=t.split(/(?<!\b(?:Mr|Mrs|Ms|Dr|St|a\.m|p\.m|e\.g|i\.e|vs))(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z0-9])/);
+  }
+  return parts.map(s=>s.trim()).filter(s=>s&&/[\p{L}\p{N}]/u.test(s));
+}
+function kkHash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ("0000000"+h.toString(16)).slice(-8);}
+function kkKey(chunk,lang){return (/^zh/i.test(lang)?"z":"e")+kkHash(chunk);}
+  var PACK="audio/ch07.mp3", IDX={"_lead":[0,1800],"e057c7e33":[1800,16920],"e07d5b411":[18720,3360],"e07f45bb6":[22080,7080],"e0c02c903":[29160,6840],"e0d174443":[36000,14640],"e0eb1a9fb":[50640,9240],"e0fb4f386":[59880,9480],"e112cdf96":[69360,2640],"e116b8669":[72000,7080],"e118bb399":[79080,16440],"e14a1db83":[95520,18120],"e1607cde5":[113640,7560],"e1629b607":[121200,6480],"e1e34070d":[127680,15720],"e1f951fd4":[143400,4200],"e1ff2843d":[147600,14880],"e24375f24":[162480,4200],"e25a1eea4":[166680,4560],"e264281a5":[171240,4440],"e2775a9e5":[175680,5040],"e277ce10d":[180720,36480],"e29d2a17d":[217200,3840],"e2a37095c":[221040,12960],"e2c4e4df6":[234000,8160],"e2d81948e":[242160,9240],"e3167acd8":[251400,3720],"e3252e4ea":[255120,4320],"e329703d2":[259440,4440],"e3415226e":[263880,8880],"e3723cb9c":[272760,13800],"e393a5a27":[286560,21360],"e3c312493":[307920,9720],"e3dddb9fd":[317640,3240],"e3f69b493":[320880,19440],"e3fa89111":[340320,6600],"e3ffdd105":[346920,18720],"e40ceae1a":[365640,11280],"e43747412":[376920,12000],"e46ffe415":[388920,13320],"e487f2bbd":[402240,3720],"e48eeba76":[405960,19800],"e49c69a10":[425760,3600],"e4a958358":[429360,9120],"e4f344eab":[438480,19440],"e506cb248":[457920,12120],"e506dff3e":[470040,3600],"e5165f387":[473640,11640],"e53cacdb9":[485280,3240],"e5817ba0b":[488520,5280],"e58446843":[493800,3360],"e5a036f63":[497160,11400],"e5b9db492":[508560,5160],"e5c6fcace":[513720,6960],"e5d3c9be4":[520680,3480],"e60e493ae":[524160,9720],"e617455b1":[533880,8040],"e621cd814":[541920,3240],"e69343c68":[545160,2880],"e6cab33b5":[548040,5280],"e6cf6f70a":[553320,9600],"e6fafa202":[562920,10800],"e701e8fcb":[573720,12720],"e766a4df6":[586440,3960],"e786dd8a0":[590400,4320],"e85a12af5":[594720,6120],"e873ebf57":[600840,12360],"e888e7aa2":[613200,3600],"e8bdbdcda":[616800,4080],"e8c41711a":[620880,4920],"e8dbbca7f":[625800,10800],"e906ad500":[636600,3480],"e90acf1b0":[640080,10200],"e911a6fea":[650280,3720],"e923d2736":[654000,13320],"e93d95d53":[667320,12000],"e941592c0":[679320,4680],"e95276dd6":[684000,3960],"e986663b1":[687960,15360],"e9eb1ccc3":[703320,6720],"ea070a5a9":[710040,4440],"ea2c4f48c":[714480,3600],"ea32afaff":[718080,8880],"ea3f54e8a":[726960,6600],"ea518909d":[733560,18720],"ea9d6d48b":[752280,17520],"eab03f08d":[769800,3840],"eae576e82":[773640,4800],"eaf464ecd":[778440,6480],"eb20295f9":[784920,3360],"eb7911615":[788280,6480],"eb8c2f428":[794760,10800],"ebc3af742":[805560,9600],"ebef086ed":[815160,3600],"ebf0c4bb5":[818760,20760],"ebf15f07f":[839520,8160],"ec21e1554":[847680,12240],"ec4154d91":[859920,17520],"ec8647fe5":[877440,3000],"ec9815aef":[880440,9240],"ec9923bef":[889680,24480],"ecec649b7":[914160,14040],"ecef1e974":[928200,12000],"ed1936edd":[940200,7800],"ed746b81c":[948000,10320],"edaee0c43":[958320,8280],"edce9beb0":[966600,12120],"ede776945":[978720,3480],"edee4f032":[982200,8880],"edf0883de":[991080,12000],"ee018db90":[1003080,5880],"ee150c94f":[1008960,3600],"ee3aacc94":[1012560,7440],"ee798458f":[1020000,10320],"eeebff090":[1030320,4320],"eeec830f8":[1034640,5160],"eefaf3fc7":[1039800,4440],"ef0843c2d":[1044240,10920],"ef4a119f7":[1055160,6480],"ef857cd02":[1061640,4560],"efebebe47":[1066200,4440]};   /* 本頁英文語音包：每段 [起始位元組, 長度] */
+  var KEYS={has:function(k){return Object.prototype.hasOwnProperty.call(IDX,k);}};
+  var packP=null;
+  function pack(){
+    if(!packP)packP=fetch(PACK).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+      .catch(function(e){packP=null;throw e;});
+    return packP;
+  }
+  var MKEY="station_en_voice", MODE="ai";
+  try{var m0=localStorage.getItem(MKEY);if(m0==="us"||m0==="uk"||m0==="ai")MODE=m0;}catch(e){}
+  try{
+    var q=new URLSearchParams(location.search).get("voice");
+    if(q==="us"||q==="uk"||q==="ai"){MODE=q;localStorage.setItem(MKEY,q);}
+    if(q==="system"){MODE="us";localStorage.setItem(MKEY,"us");}
+  }catch(e){}
+
+  /* ── 挑最接近真人的瀏覽器語音 ── */
+  var PREF={
+    tw:/HsiaoChen|HsiaoYu|YunJhe|Mei-?Jia|美佳|Hanhan|Yating|Zhiwei|國語.*臺灣|國語.*台灣|Taiwan/i,
+    us:/Aria|Jenny|Ava|Andrew|Emma|Brian|Michelle|Guy|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Google US English/i,
+    uk:/Sonia|Libby|Ryan|Maisie|Thomas|Serena|Daniel|Kate|Stephanie|Arthur|Martha|Google UK English/i
+  };
+  var LANG={tw:/^(zh[-_]tw|cmn[-_]hant[-_]tw|zh[-_]hant[-_]tw)/i,us:/^en[-_]us/i,uk:/^en[-_]gb/i};
+  var NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i;
+  function score(v,kind){
+    var n=v.name||"", s=0;
+    if(/Natural|Neural|Online/i.test(n))s+=120;
+    if(/Premium/i.test(n))s+=100; else if(/Enhanced|Siri/i.test(n))s+=80;
+    if(/Google/i.test(n))s+=55;
+    if(PREF[kind].test(n))s+=40;
+    if(NOVELTY.test(n))s-=300;
+    if(v.default)s+=3;
+    return s;
+  }
+  var best={};
+  function pick(kind){
+    var vs=[];try{vs=S.getVoices()||[];}catch(e){}
+    var cand=vs.filter(function(v){return LANG[kind].test(v.lang||"");});
+    if(!cand.length&&kind==="tw")cand=vs.filter(function(v){return /^zh/i.test(v.lang||"")&&PREF.tw.test(v.name||"");});
+    cand.sort(function(a,b){return score(b,kind)-score(a,kind);});
+    best[kind]=cand[0]||null;
+    return best[kind];
+  }
+  function voiceFor(kind){return best[kind]||pick(kind);}
+  function refresh(){best={};pick("tw");pick("us");pick("uk");label();}
+  try{S.addEventListener&&S.addEventListener("voiceschanged",refresh);}catch(e){}
+  setTimeout(refresh,300);setTimeout(refresh,1500);
+
+  var nat={speak:S.speak.bind(S),cancel:S.cancel.bind(S),pause:S.pause.bind(S),resume:S.resume.bind(S)};
+  var A=new Audio(); A.preload="auto"; A.setAttribute("playsinline","");
+  var Q=[], cur=null, paused=false, blobs={};
+
+  /* iOS／Chrome：第一次點擊時讓同一個 Audio 元素先播一次靜音，之後就能自由播放 */
+  var unlocked=false;
+  function unlock(){
+    if(unlocked)return; unlocked=true; if(MODE==="ai")pack().catch(function(){});
+    try{A.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAwAAYGBgYGBgYGBgYGBgYGBgYICAgICAgICAgICAgICAgICAoKCgoKCgoKCgoKCgoKCgoMDAwMDAwMDAwMDAwMDAwMDA4ODg4ODg4ODg4ODg4ODg4OD/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDwAAAAAAAAAMArPq/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+      var p=A.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+  ["pointerdown","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true});});
+
+  function langOf(u){return /^zh/i.test(u.lang||(u.voice&&u.voice.lang)||"")?"zh":"en";}
+  /* 中文句子裡單獨出現的字尾（ed、es、ly…）不是單字，改成逐字母唸：E D */
+  var SUFFIX=/(^|[^A-Za-z'’])(ed|es|ly|er|est|ies|ied|ves)(?![A-Za-z'’])/g;
+  function spellSuffix(t){return String(t).replace(SUFFIX,function(m,pre,w){return (pre==="-"?"":pre)+" "+w.toUpperCase().split("").join(" ")+" ";});}
+  function natSpeak(u,L){
+    var orig=String(u.text||""),spoken=orig;
+    try{
+      if(L==="zh")spoken=spellSuffix(spoken);
+      else spoken=spoken.replace(/_{2,}/g," blank ");   /* 填空線唸成 blank */
+      if(spoken!==orig)u.text=spoken;
+    }catch(e){}
+    var kind=L==="zh"?"tw":(MODE==="uk"?"uk":"us");
+    var v=voiceFor(kind);
+    try{u.lang=kind==="tw"?"zh-TW":(kind==="uk"?"en-GB":"en-US");if(v)u.voice=v;else u.voice=null;}catch(e){}
+    try{hookNative(u,L,orig);}catch(e){}
+    return nat.speak(u);
+  }
+  function getBlob(k){
+    if(!blobs[k])blobs[k]=pack().then(function(buf){var o=IDX[k];
+        return URL.createObjectURL(new Blob([buf.slice(o[0],o[0]+o[1])],{type:"audio/mpeg"}));})
+      .catch(function(e){delete blobs[k];throw e;});
+    return blobs[k];
+  }
+  function fire(u,name,ev){try{if(typeof u["on"+name]==="function")u["on"+name](ev||{utterance:u});}catch(e){}}
+
+  /* ═══ 跟讀亮高 ═══
+     朗讀時，畫面上對應的句子淡淡打底，正在唸的詞用螢光筆標出。
+     ・瀏覽器語音：依語音引擎回報的字詞位置（boundary 事件）；收不到時依語速推算
+     ・AI 錄音：每句各有音檔，句子位置精準；句內依播放進度與詞長推算
+     用 CSS Custom Highlight API 標示，不改動頁面結構；舊瀏覽器退回整段打底 */
+  var HLON=true; try{HLON=localStorage.getItem("station_hl")!=="0";}catch(e){}
+  var HAS_HL=!!(window.CSS&&CSS.highlights&&typeof window.Highlight==="function");
+  var lastClick=null;
+  document.addEventListener("pointerdown",function(e){lastClick=e.target;},{capture:true,passive:true});
+  document.addEventListener("click",function(e){lastClick=e.target;},{capture:true,passive:true});
+  var WRX=/[\p{L}\p{N}]/u;
+  function isW(c){return WRX.test(c);}
+  var SEG=null; try{SEG=new Intl.Segmenter(undefined,{granularity:"word"});}catch(e){}
+
+  /* 把一段文字壓成「只剩字母數字」的字串，並記住每個字元在原文的位置 */
+  function compact(t){var c="",pos=[];for(var i=0;i<t.length;i++){var ch=t[i];if(isW(ch)){c+=ch.toLowerCase();pos.push(i);}}return{c:c,pos:pos};}
+  /* 句子裡的每個詞 → 在壓縮字串中的 [起, 迄) */
+  function words(t){
+    var out=[],ci=0,cidx=[];for(var i=0;i<=t.length;i++){cidx.push(ci);if(i<t.length&&isW(t[i]))ci++;}
+    if(SEG){var it=SEG.segment(t);for(var s of it){if(s.isWordLike===false)continue;var a=cidx[s.index],b=cidx[s.index+s.segment.length];if(b>a)out.push([a,b]);}}
+    else{var re=/[\p{L}\p{N}'’]+/gu,m;while((m=re.exec(t))){var a2=cidx[m.index],b2=cidx[m.index+m[0].length];if(b2>a2)out.push([a2,b2]);}}
+    if(!out.length&&ci)out.push([0,ci]);
+    return out;
+  }
+  function visible(n){var el=n&&n.parentElement;if(!el)return false;try{return el.getClientRects().length>0;}catch(e){return true;}}
+  /* 把某個容器的可見文字壓縮並建立「壓縮位置 → 文字節點」對照 */
+  function domMap(root){
+    var c="",nodes=[],offs=[];
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentElement;if(!p)return 2;
+      if(/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SELECT|OPTION|TEXTAREA)$/.test(p.tagName))return 2;
+      if(p.closest&&p.closest(".vsel,[aria-hidden=true]"))return 2;
+      return 1;}});
+    var n;while((n=tw.nextNode())){var t=n.nodeValue;for(var i=0;i<t.length;i++){if(isW(t[i])){c+=t[i].toLowerCase();nodes.push(n);offs.push(i);}}}
+    return{c:c,nodes:nodes,offs:offs};
+  }
+  function findIn(m,needle,from){
+    var i=m.c.indexOf(needle,from||0);
+    while(i>=0){if(visible(m.nodes[i]))return i;i=m.c.indexOf(needle,i+1);}
+    return -1;
+  }
+  function prepare(text,L){
+    if(!HLON||!text)return null;
+    var chunks=kkSplit(text,L).map(function(t){var cp=compact(t);return{t:t,c:cp.c,w:words(t),m:null,base:-1};});
+    if(!chunks.length)return null;
+    /* 由近到遠找容器：剛剛點的按鈕往上找，最後才找整頁 */
+    var roots=[],el=lastClick&&lastClick.nodeType===1?lastClick:(lastClick&&lastClick.parentElement);
+    for(var k=0;el&&k<7;k++){roots.push(el);el=el.parentElement;}
+    var pa=document.querySelector("#pa:not([hidden]),.pa:not([hidden])");if(pa)roots.push(pa);
+    roots.push(document.body);
+    var maps=new Map(),from=new Map();
+    function mapOf(r){if(!maps.has(r))maps.set(r,domMap(r));return maps.get(r);}
+    var home=null;
+    chunks.forEach(function(ch){
+      if(ch.c.length<2)return;
+      var tryR=home?[home,document.body]:roots;
+      for(var j=0;j<tryR.length;j++){
+        var r=tryR[j];if(!r)continue;
+        var mm=mapOf(r),at=findIn(mm,ch.c,from.get(r)||0);
+        if(at<0&&from.get(r))at=findIn(mm,ch.c,0);
+        if(at>=0){try{var pe=mm.nodes[at].parentElement,pp=pe&&pe.closest&&pe.closest(".pa");if(pp&&pe.closest(".pa-en"))pp.classList.add("en-open");}catch(e){}
+          ch.m=mm;ch.base=at;from.set(r,at+ch.c.length);if(!home&&r!==document.body)home=r;break;}
+      }
+    });
+    if(!chunks.some(function(c){return c.base>=0;})){
+      /* 畫面上沒有這段文字（例如本站導覽的口語稿）→ 用跟讀字幕列顯示 */
+      var cap=caption(chunks);if(!cap)return null;
+      var cm=domMap(cap),pos=0;
+      chunks.forEach(function(ch){if(!ch.c)return;var at=cm.c.indexOf(ch.c,pos);if(at>=0){ch.m=cm;ch.base=at;pos=at+ch.c.length;}});
+      if(!chunks.some(function(c){return c.base>=0;}))return null;
+      capOwner=chunks;
+    }
+    /* 原文位置 → 壓縮位置（給 boundary 事件用） */
+    var uc=[],n=0;for(var i=0;i<=text.length;i++){uc.push(n);if(i<text.length&&isW(text[i]))n++;}
+    var cum=[],s=0;chunks.forEach(function(c){cum.push(s);s+=c.c.length;});
+    return{ch:chunks,uc:uc,cum:cum,total:s,L:L,last:""};
+  }
+  function rng(ch,a,b){
+    if(!ch||ch.base<0||b<=a)return null;
+    var m=ch.m,i0=ch.base+a,i1=ch.base+Math.min(b,ch.c.length)-1;
+    if(!m.nodes[i0]||!m.nodes[i1])return null;
+    try{var r=document.createRange();r.setStart(m.nodes[i0],m.offs[i0]);r.setEnd(m.nodes[i1],m.offs[i1]+1);return r;}catch(e){return null;}
+  }
+  var capEl=null,capOwner=null,capT=null;
+  function caption(chunks){
+    if(!document.body)return null;
+    if(!capEl){
+      capEl=document.createElement("div");capEl.className="kk-cap";capEl.setAttribute("role","status");
+      capEl.innerHTML='<button type="button" class="kk-cap-x" aria-label="關閉字幕">✕</button><div class="kk-cap-t"></div>';
+      capEl.querySelector(".kk-cap-x").addEventListener("click",function(){capEl.classList.remove("on");});
+      document.body.appendChild(capEl);
+    }
+    clearTimeout(capT);
+    var box=capEl.querySelector(".kk-cap-t");box.textContent="";
+    chunks.forEach(function(ch){var sp=document.createElement("span");sp.textContent=ch.t+" ";box.appendChild(sp);});
+    box.scrollTop=0;capEl.classList.add("on");
+    if(document.querySelector("#tabBar"))capEl.classList.add("above-tab");
+    return box;
+  }
+  function hideCaption(){if(!capEl)return;clearTimeout(capT);capT=setTimeout(function(){capEl.classList.remove("on");},900);}
+  var hiS=null,hiW=null,oldEl=null;
+  if(HAS_HL){hiS=new Highlight();hiW=new Highlight();try{CSS.highlights.set("kk-sent",hiS);CSS.highlights.set("kk-word",hiW);}catch(e){HAS_HL=false;}}
+  function clearHL(){
+    if(hiS){hiS.clear();hiW.clear();}
+    hideCaption();
+    if(oldEl){oldEl.classList.remove("kk-reading");oldEl=null;}
+  }
+  function show(h,k,a,b){
+    if(!h||!HLON)return;
+    var ch=h.ch[k];if(!ch||ch.base<0)return;
+    var key=k+":"+a+":"+b;if(h.last===key)return;h.last=key;
+    var rs=rng(ch,0,ch.c.length),rw=rng(ch,a,b);
+    if(HAS_HL){hiS.clear();hiW.clear();if(rs)hiS.add(rs);if(rw)hiW.add(rw);}
+    else{var el=rs&&rs.startContainer.parentElement;if(el!==oldEl){if(oldEl)oldEl.classList.remove("kk-reading");if(el)el.classList.add("kk-reading");oldEl=el;}}
+    /* 唸到畫面外就輕輕捲過去 */
+    if(rs&&h.lastK!==k){h.lastK=k;try{var box=rs.getBoundingClientRect(),vh=window.innerHeight||800;
+      var el2=rs.startContainer.parentElement, cb=el2&&el2.closest&&el2.closest(".kk-cap-t");
+      if(cb){cb.scrollTop=Math.max(0,el2.offsetTop-cb.offsetTop-8);}
+      else if(box.height&&(box.bottom<60||box.top>vh-60)){el2&&el2.scrollIntoView&&el2.scrollIntoView({block:"center",behavior:"smooth"});}}catch(e){}}
+  }
+  /* 在第 k 句中，依「進度比例」挑出正在唸的詞 */
+  function atFrac(h,k,f){
+    var ch=h&&h.ch[k];if(!ch)return;
+    var w=ch.w,tot=0,i;for(i=0;i<w.length;i++)tot+=w[i][1]-w[i][0]+1.2;
+    var x=Math.max(0,Math.min(.999,f))*tot,acc=0;
+    for(i=0;i<w.length;i++){acc+=w[i][1]-w[i][0]+1.2;if(acc>=x)break;}
+    var wd=w[Math.min(i,w.length-1)]||[0,0];show(h,k,wd[0],wd[1]);
+  }
+  /* 整段壓縮位置 → 第幾句、句內位置 */
+  function atPos(h,p){
+    if(!h)return;var k=0;while(k+1<h.cum.length&&h.cum[k+1]<=p)k++;
+    var loc=p-h.cum[k],w=h.ch[k].w,wd=null;
+    for(var i=0;i<w.length;i++){if(w[i][0]<=loc&&loc<w[i][1]){wd=w[i];break;}if(w[i][0]>loc){wd=w[i];break;}}
+    if(!wd)wd=w[w.length-1]||[0,0];show(h,k,wd[0],wd[1]);
+  }
+  /* 瀏覽器語音：接上 boundary；若引擎不回報，就依語速推算 */
+  function hookNative(u,L,orig){
+    if(!HLON||typeof u.addEventListener!=="function")return;
+    orig=orig==null?u.text:orig;
+    var h=prepare(orig,L);if(!h)return;
+    /* 唸出來的文字若多了「blank」，boundary 位置要扣掉這些補上的字母 */
+    var said=String(u.text||"");
+    if(said!==orig){var uc2=[],n2=0,re=/ blank /g,ins=[],m;while((m=re.exec(said)))ins.push([m.index,m.index+m[0].length]);
+      for(var i=0;i<=said.length;i++){uc2.push(n2);var inside=ins.some(function(r){return i>=r[0]&&i<r[1];});if(i<said.length&&!inside&&isW(said[i]))n2++;}
+      h.uc=uc2;}
+    var gotB=false,t0=0,tick=null;
+    function stop(){if(tick){clearInterval(tick);tick=null;}if(curHL===h){clearHL();curHL=null;}}
+    u.addEventListener("start",function(){curHL=h;t0=Date.now();atPos(h,0);
+      setTimeout(function(){if(gotB||curHL!==h)return;
+        var cps=(L==="zh"?4.6:13)*(+u.rate||1);
+        tick=setInterval(function(){if(curHL!==h){stop();return;}if(S.paused)return;
+          var p=Math.min(h.total-1,Math.floor((Date.now()-t0)/1000*cps));atPos(h,Math.max(0,p));},110);},650);});
+    u.addEventListener("boundary",function(e){if(e.name&&e.name!=="word")return;gotB=true;if(tick){clearInterval(tick);tick=null;}
+      curHL=h;atPos(h,h.uc[Math.min(e.charIndex||0,h.uc.length-1)]);});
+    u.addEventListener("end",stop);u.addEventListener("error",stop);
+  }
+  var curHL=null,raf=0;
+  /* AI 錄音：每格畫面依播放進度更新 */
+  function hookAudio(job){
+    cancelAnimationFrame(raf);
+    if(!job.hl)return;
+    curHL=job.hl;
+    (function loop(){
+      if(job.dead||cur!==job){return;}
+      var t=A.currentTime||0,m=job.marks||[],k=0;
+      while(k+1<m.length&&t>=m[k+1][0])k++;
+      job.i=k;
+      if(m[k]){var a=m[k][0]+0.06,b=m[k][1]-0.1;atFrac(job.hl,k,(t-a)/Math.max(0.15,b-a));}
+      raf=requestAnimationFrame(loop);
+    })();
+  }
+  function endHL(){cancelAnimationFrame(raf);curHL=null;clearHL();}
+
+  /* 有句子缺音檔：剩下的部分交回系統語音，保留原本的 onend */
+  function fallback(job){
+    var rest=job.parts.slice(job.i).join(job.L==="zh"?"":" ");
+    var u=job.u, v=new SpeechSynthesisUtterance(rest||u.text);
+    v.rate=u.rate;v.pitch=u.pitch;v.volume=u.volume;
+    if(!job.started)v.onstart=function(e){fire(u,"start",e);};
+    v.onend=function(e){cur=null;fire(u,"end",e);next();};
+    v.onerror=function(e){cur=null;fire(u,"error",e);next();};
+    natSpeak(v,job.L);
+  }
+  var BPS=5000; /* 40kbps CBR：每秒 5000 位元組 */
+  function jobBlob(job){
+    return pack().then(function(buf){
+      var parts=[],t=0,lead=IDX._lead;
+      if(lead){parts.push(buf.slice(lead[0],lead[0]+lead[1]));t=lead[1]/BPS;}
+      job.t0=t;job.marks=[];
+      job.keys.forEach(function(k){var o=IDX[k];job.marks.push([t,t+o[1]/BPS]);parts.push(buf.slice(o[0],o[0]+o[1]));t+=o[1]/BPS;});
+      job.total=t;
+      return URL.createObjectURL(new Blob(parts,{type:"audio/mpeg"}));
+    });
+  }
+  function playJob(job){
+    if(job.dead)return;
+    jobBlob(job).then(function(url){
+      if(job.dead){URL.revokeObjectURL(url);return;}
+      if(A.__url)try{URL.revokeObjectURL(A.__url);}catch(e){}
+      A.__url=url;A.src=url;
+      var base=job.L==="zh"?1:0.9;
+      var r=Math.max(0.5,Math.min(2,(+job.u.rate||1)/base));
+      A.playbackRate=r;A.defaultPlaybackRate=r;
+      try{A.preservesPitch=true;A.webkitPreservesPitch=true;}catch(e){}
+      A.volume=job.u.volume==null?1:job.u.volume;
+      A.onended=function(){if(job.dead)return;job.i=job.keys.length;endHL();cur=null;fire(job.u,"end");next();};
+      A.onerror=function(){if(job.dead)return;job.dead=true;job.i=0;fallback(job);};
+      if(paused)return;
+      var p=A.play();
+      if(!job.started){job.started=true;fire(job.u,"start");}
+      try{hookAudio(job);}catch(e){}
+      if(p&&p.catch)p.catch(function(err){
+        if(job.dead)return;job.dead=true;cur=null;
+        fire(job.u,"error",{error:"not-allowed",utterance:job.u});Q=[];
+      });
+    }).catch(function(){if(job.dead)return;job.dead=true;fallback(job);});
+  }
+  function next(){
+    var job=Q.shift(); if(!job){cur=null;return;}
+    cur=job; playJob(job);
+  }
+  S.speak=function(u){
+    if(!u)return nat.speak(u);
+    var L=langOf(u);
+    if(L==="zh"||MODE!=="ai")return natSpeak(u,L);
+    var parts=kkSplit(u.text,L);
+    var keys=parts.map(function(p){return kkKey(p,L);});
+    if(!parts.length||!keys.every(function(k){return KEYS.has(k);}))return natSpeak(u,L);
+    var hl=null;try{hl=prepare(u.text,L);}catch(e){}
+    Q.push({u:u,L:L,parts:parts,keys:keys,i:0,started:false,dead:false,hl:hl});
+    if(!cur)next();
+  };
+  S.cancel=function(){
+    Q=[]; paused=false; clearTimeout(pauseT); pauseT=null;
+    if(cur){cur.dead=true;cur=null;}
+    try{endHL();}catch(e){}
+    try{A.pause();}catch(e){}
+    nat.cancel();
+  };
+  /* 各頁的 Chrome 保活程式每 9 秒會「暫停→立刻繼續」一次。
+     那是給瀏覽器語音用的；AI 錄音若真的暫停再播，iPhone 會卡約一秒。
+     所以暫停先等 120 毫秒：這段時間內就收到「繼續」，視為保活，音檔不中斷。 */
+  var pauseT=null;
+  S.pause=function(){
+    if(cur){
+      clearTimeout(pauseT);
+      pauseT=setTimeout(function(){pauseT=null;if(cur){paused=true;try{A.pause();}catch(e){}}},120);
+      return;
+    }
+    nat.pause();
+  };
+  S.resume=function(){
+    if(pauseT){clearTimeout(pauseT);pauseT=null;return;}
+    if(paused){paused=false;if(cur){var p=A.play();if(p&&p.catch)p.catch(function(){});}return;}
+    nat.resume();
+  };
+  try{
+    var g=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(S),"speaking");
+    Object.defineProperty(S,"speaking",{configurable:true,get:function(){return !!cur||(g&&g.get?g.get.call(S):false);}});
+  }catch(e){}
+
+  /* ── 站長廣播看板：英文全文展開鈕 ── */
+  function paMore(){
+    var pa=document.querySelector("#pa"),en=document.querySelector("#paEn");
+    if(!pa||!en||pa.querySelector(".pa-more"))return;
+    var b=document.createElement("button");b.type="button";b.className="pa-more";b.textContent="英文全文 ▾";
+    b.addEventListener("click",function(){var o=pa.classList.toggle("en-open");b.textContent=o?"收合 ▴":"英文全文 ▾";});
+    en.insertAdjacentElement("afterend",b);
+    ["#paPlay","#paEnBtn"].forEach(function(sel){var x=document.querySelector(sel);x&&x.addEventListener("click",function(){pa.classList.add("en-open");b.textContent="收合 ▴";});});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paMore);else paMore();
+  /* ── 頁首「🔊 英文」下拉選單 ── */
+  var SAMPLE="Welcome aboard the Grammar Express. Next stop, Prepositions.";
+  function nm(v){return v?String(v.name).replace(/Microsoft |Google |\s*Online|\s*\(Natural\)|\s*-\s*(English|Chinese).*$/gi,"").trim():"";}
+  function label(){
+    var sel=document.querySelector("#enVoiceSel"); if(!sel)return;
+    var us=best.us,uk=best.uk;
+    sel.options[0].text="美式英文"+(us?"．"+nm(us):"（本裝置未提供）");
+    sel.options[1].text="英式英文"+(uk?"．"+nm(uk):"（本裝置未提供）");
+    sel.options[2].text="AI 錄音．Kokoro";
+    var tw=best.tw, h=document.querySelector("#zhVoiceHint");
+    if(h)h.textContent=tw?"中文："+nm(tw):"中文：系統預設";
+    sel.title="中文固定使用臺灣口音"+(tw?"（"+tw.name+"）":"");
+  }
+  function mount(){
+    if(document.querySelector("#enVoiceSel"))return;
+    var host=document.querySelector("header.top .brandline")||document.querySelector("header.top .headrow")||document.querySelector("header.top .brand");
+    if(!host)return;
+    var w=document.createElement("label"); w.className="vsel";
+    w.innerHTML='<span class="vsel-ic" aria-hidden="true">🔊</span><span class="vsel-t">英文</span>'+
+      '<select id="enVoiceSel" aria-label="英文語音">'+
+      '<option value="us">美式英文</option><option value="uk">英式英文</option><option value="ai">AI 錄音．Kokoro</option>'+
+      '</select><button type="button" class="vsel-hl" id="hlToggle" aria-pressed="'+HLON+'" title="朗讀時跟著標示正在唸的字" aria-label="跟讀亮高"><span aria-hidden="true">✨</span><span class="vsel-hl-t"> 跟讀亮高</span></button>'+
+      '<span class="vsel-zh" id="zhVoiceHint"></span>';
+    var bell=host.querySelector(".hd-bell");
+    if(bell)host.insertBefore(w,bell); else host.appendChild(w);
+    var sel=w.querySelector("select"); sel.value=MODE;
+    var tg=w.querySelector("#hlToggle");
+    tg.addEventListener("click",function(e){e.preventDefault();HLON=!HLON;tg.setAttribute("aria-pressed",String(HLON));
+      try{localStorage.setItem("station_hl",HLON?"1":"0");}catch(err){}if(!HLON)endHL();});
+    sel.addEventListener("change",function(){
+      MODE=sel.value; try{localStorage.setItem(MKEY,MODE);}catch(e){}
+      if(MODE==="ai")pack().catch(function(){});
+      S.cancel();
+      setTimeout(function(){var u=new SpeechSynthesisUtterance(SAMPLE);u.lang="en-US";u.rate=0.9;S.speak(u);},80);
+    });
+    label();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+  var css=document.createElement("style");
+  css.textContent=
+   ".vsel{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;color:var(--ink-soft,#69726D);white-space:nowrap;flex-wrap:wrap;justify-content:flex-end}"+
+   ".vsel-ic{font-size:13px}.vsel-t{font-weight:600;color:var(--ink,#3A403E)}"+
+   ".vsel select{font:inherit;font-size:12.5px;color:var(--ink,#3A403E);background:var(--card,#FFFDFA);border:1px solid var(--line,#E8E0D5);border-radius:999px;padding:5px 26px 5px 10px;max-width:190px;"+
+   "appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);"+
+   "background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}"+
+   ".vsel select:focus-visible{outline:3px solid rgba(37,111,92,.45);outline-offset:1px}"+
+   "::highlight(kk-sent){background-color:rgba(79,175,146,.17)}"+
+   "::highlight(kk-word){background-color:rgba(255,206,84,.72);color:#2B2F2D}"+
+   ".kk-cap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:85;width:min(680px,calc(100% - 24px));"+
+   "background:rgba(255,253,250,.97);border:1px solid var(--line,#E8E0D5);border-radius:16px;box-shadow:0 10px 30px rgba(40,44,48,.18);padding:12px 40px 12px 16px;"+
+   "transition:transform .28s ease,opacity .28s ease;opacity:0;pointer-events:none}"+
+   ".kk-cap.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}"+
+   ".kk-cap.above-tab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}"+
+   ".kk-cap-t{max-height:min(30vh,190px);overflow:auto;font-size:15.5px;line-height:1.95;color:var(--ink,#3A403E);overscroll-behavior:contain}"+
+   ".kk-cap-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--ink-soft,#69726D);font-size:14px;cursor:pointer}"+
+   ".kk-cap-x:hover{background:rgba(0,0,0,.05)}"+
+   "@media (prefers-reduced-motion:reduce){.kk-cap{transition:none}}"+
+   ".kk-reading{background:rgba(255,206,84,.32);border-radius:4px;box-shadow:0 0 0 3px rgba(255,206,84,.32)}"+
+   ".vsel-hl{font:inherit;font-size:11.5px;border:1px solid var(--line,#E8E0D5);background:var(--card,#FFFDFA);color:var(--ink-soft,#69726D);border-radius:999px;padding:4px 9px;cursor:pointer}"+
+   ".vsel-hl[aria-pressed=true]{background:#FFF1C9;border-color:#E9C66A;color:#6F561F;font-weight:600}"+
+   ".headrow .vsel-hl{display:none}"+
+   ".vsel-zh{flex-basis:100%;text-align:right;font-size:10.5px;opacity:.85}"+
+   "header.top .brandline,header.top .brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}"+
+   ".headrow .vsel{margin-left:auto;margin-right:6px}.headrow .vsel-t,.headrow .vsel-zh{display:none}.headrow .vsel select{max-width:132px}"+
+   "@media(max-width:520px){.vsel-hl-t{display:none}.vsel-t{display:none}.brandline .vsel,.brand .vsel{flex-basis:100%;justify-content:flex-start;margin-left:0}.brandline .vsel-zh,.brand .vsel-zh{flex-basis:auto;text-align:left}}";
+  (document.head||document.documentElement).appendChild(css);
+})();
+
+</script>
+<!-- KOKORO-END -->
 <script>
 /* 防護：找不到元素時回傳一個安靜的替身，避免整支腳本中斷 */
 (function(){
