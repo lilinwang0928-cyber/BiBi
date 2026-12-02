@@ -4377,7 +4377,7 @@ header.top nav.tabs > .pill{flex:0 0 auto}
   </button>
 </div>
 
-<p class="footline">溯源，塑局<span class="build-ver">v2026.12.02b　App</span></p>
+<p class="footline">溯源，塑局<span class="build-ver">v2026.12.02c　App</span></p>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -4771,9 +4771,10 @@ function kkKey(chunk,lang){return (/^zh/i.test(lang)?"z":"e")+kkHash(chunk);}
   function label(){
     var sel=document.querySelector("#enVoiceSel"); if(!sel)return;
     var us=best.us,uk=best.uk;
-    sel.options[0].text="美式英文"+(us?"．"+nm(us):"（本裝置未提供）");
-    sel.options[1].text="英式英文"+(uk?"．"+nm(uk):"（本裝置未提供）");
-    sel.options[2].text="AI 錄音．Kokoro";
+    var short=!!sel.closest(".headrow");   /* 首頁頁首空間小，用短標籤 */
+    sel.options[0].text=short?"美式英文":"美式英文"+(us?"．"+nm(us):"（本裝置未提供）");
+    sel.options[1].text=short?"英式英文":"英式英文"+(uk?"．"+nm(uk):"（本裝置未提供）");
+    sel.options[2].text=short?"AI 錄音":"AI 錄音．Kokoro";
     var tw=best.tw, h=document.querySelector("#zhVoiceHint");
     if(h)h.textContent=tw?"中文："+nm(tw):"中文：系統預設";
     sel.title="中文固定使用臺灣口音"+(tw?"（"+tw.name+"）":"");
@@ -4787,10 +4788,24 @@ function kkKey(chunk,lang){return (/^zh/i.test(lang)?"z":"e")+kkHash(chunk);}
       '<select id="enVoiceSel" aria-label="英文語音">'+
       '<option value="us">美式英文</option><option value="uk">英式英文</option><option value="ai">AI 錄音．Kokoro</option>'+
       '</select><button type="button" class="vsel-hl" id="hlToggle" aria-pressed="'+HLON+'" title="朗讀時跟著標示正在唸的字" aria-label="跟讀亮高"><span aria-hidden="true">✨</span><span class="vsel-hl-t"> 跟讀亮高</span></button>'+
+      '<button type="button" class="vsel-rf" id="refreshBtn" title="重新整理（載入最新版本）" aria-label="重新整理"><span aria-hidden="true">⟳</span></button>'+
       '<span class="vsel-zh" id="zhVoiceHint"></span>';
     var bell=host.querySelector(".hd-bell");
     if(bell)host.insertBefore(w,bell); else host.appendChild(w);
     var sel=w.querySelector("select"); sel.value=MODE;
+    var rf=w.querySelector("#refreshBtn");
+    rf.addEventListener("click",function(e){
+      e.preventDefault();if(rf.classList.contains("busy"))return;rf.classList.add("busy");
+      try{S.cancel();}catch(err){}
+      /* 先抓新版 sw.js、清掉舊網頁快取（語音包保留），再重新載入 */
+      var jobs=[];
+      try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+        jobs.push(navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).catch(function(){}));}catch(err){}
+      try{if(window.caches&&caches.keys)
+        jobs.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("station-audio")<0;}).map(function(k){return caches.delete(k);}));}).catch(function(){}));}catch(err){}
+      var go=function(){location.reload();};
+      Promise.all(jobs).then(go,go);setTimeout(go,2500);
+    });
     var tg=w.querySelector("#hlToggle");
     tg.addEventListener("click",function(e){e.preventDefault();HLON=!HLON;tg.setAttribute("aria-pressed",String(HLON));
       try{localStorage.setItem("station_hl",HLON?"1":"0");}catch(err){}if(!HLON)endHL();});
@@ -4826,6 +4841,13 @@ function kkKey(chunk,lang){return (/^zh/i.test(lang)?"z":"e")+kkHash(chunk);}
    ".vsel-hl{font:inherit;font-size:11.5px;border:1px solid var(--line,#E8E0D5);background:var(--card,#FFFDFA);color:var(--ink-soft,#69726D);border-radius:999px;padding:4px 9px;cursor:pointer}"+
    ".vsel-hl[aria-pressed=true]{background:#FFF1C9;border-color:#E9C66A;color:#6F561F;font-weight:600}"+
    ".headrow .vsel-hl{display:none}"+
+   ".vsel-rf{font:inherit;font-size:15px;line-height:1;width:30px;height:30px;padding:0;border:1px solid var(--line,#E8E0D5);background:var(--card,#FFFDFA);color:var(--ink,#3A403E);border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}"+
+   ".vsel-rf:hover{background:#EFF7F3;border-color:#BFDCCF}"+
+   ".vsel-rf.busy span{display:inline-block;animation:kkspin .7s linear infinite}"+
+   "@keyframes kkspin{to{transform:rotate(360deg)}}"+
+   ".headrow .vsel select{max-width:96px!important;font-size:12px;padding:4px 22px 4px 9px}"+
+   ".headrow .vsel-ic{display:none}.headrow .vsel{gap:5px;margin-right:2px}"+
+   ".headrow .hd-title,.headrow h1{white-space:nowrap;min-width:0}"+
    ".vsel-zh{flex-basis:100%;text-align:right;font-size:10.5px;opacity:.85}"+
    "header.top .brandline,header.top .brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}"+
    ".headrow .vsel{margin-left:auto;margin-right:6px}.headrow .vsel-t,.headrow .vsel-zh{display:none}.headrow .vsel select{max-width:132px}"+

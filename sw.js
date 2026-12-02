@@ -1,5 +1,5 @@
 /* 國中英文轉運站　離線快取 */
-const CACHE = "station-v2026.12.02b";
+const CACHE = "station-v2026.12.02c";
 const AUDIO = "station-audio-v3";   /* Kokoro 音檔：檔名即內容雜湊，永不過期，改版也不清除 */
 const PRECACHE = [
   "./",
